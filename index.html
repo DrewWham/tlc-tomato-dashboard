@@ -72,33 +72,70 @@ article{border-radius:5px}#features{scroll-margin-top:20px}
  .rankings th:first-child{width:30px}
 }
 @media print{.shelf,#types,.mast a,.rankings .row a{display:none}.rankings{break-inside:auto}tr{break-inside:avoid}}
+
+html{scroll-padding-top:64px}
+.mast{border:0;padding-bottom:12px}
+.mast p{margin:0;max-width:54ch}
+nav{position:sticky;top:0;z-index:5;background:#faf7ed;gap:18px;margin:0;border-top:1px solid #b6c1ae;border-bottom:1px solid #b6c1ae;flex-wrap:nowrap}
+nav a{padding:12px 2px 9px;text-decoration:none;border-bottom:3px solid transparent;font-size:14px}
+nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
+.cap{margin-bottom:6px}.intro{font-size:14px;margin:0 0 12px}
+.rankings h3{font-size:28px}.rankings .question{font-size:17px;color:#173e30;font-weight:600}
+.rankings details{margin:12px 0 4px;background:#f1f3e9;border-radius:5px;padding:9px 13px;font-size:14px}
+.rankings summary{color:#185941}.rankings details p{color:#284939}
+.rankings ul{padding-left:18px;margin-bottom:5px}
+.rankings .context{white-space:pre-line;font-size:13px;color:#51665b;margin:8px 0}
+.rankings .tools{margin-top:12px;padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.rankings .shift{display:block;font-size:13px;font-weight:400;color:#45614f}
+.rankings td i{max-width:100%}
+#metrics{margin-bottom:10px}#metrics[hidden],#period[hidden]{display:none}
+#activity{margin-top:22px}.chart{margin-top:12px}
+#weekPick{display:flex;align-items:center;justify-content:center;gap:5px;margin:10px 0}
+#weekPick button:disabled{opacity:.4;cursor:default}
+#detail b{display:block;color:#183e31}
+@media(max-width:700px){nav{justify-content:space-between;gap:2px}nav a{font-size:clamp(11px,3.25vw,14px);padding:14px 0 11px}
+.mast p{font-size:13px}.rankings .question{font-size:15px}.rankings h3{font-size:24px}
+.rankings .shift{font-size:12px}#weekPick select,#weekPick button{font-size:13px;padding:8px}
+.rankings .row a{font-size:13px}.rankings .row{gap:5px}
+#weekPick{flex-wrap:wrap}}
+@media print{nav,.tools,#weekPick,.intro{display:none!important}html{scroll-padding:0}}
 </style></head><body><main>
 <header><b>Tomato Lover’s Collective &amp; Swap</b><small id="stamp"></small></header>
 <div class="mast"><div><small>THE GROWERS’ EDITION &nbsp; / &nbsp; <span id="range"></span></small>
 <h1>TLC Tomato Dashboard</h1>
-<a href="#seeds">Seed requests ↓</a><a href="#methods">How rankings work</a><a href="#sources">Source threads</a></div>
+<p>What TLC growers recommend and which seeds they’re looking for.</p></div>
 <svg viewBox="0 0 180 150" aria-hidden="true"><defs><g id="lobe"><path d="M0 -9 Q-40 -2 -35 -37 Q-30 -67 0 -62 Q33 -59 30 -32 Q27 -9 0 -9" fill="#ac3020"/><path d="M-20 -27 Q-20 -54 0 -51 Q18 -48 18 -30 L0 -20Z" fill="#ffac52"/>
 <path d="M0 -12L-8 -41L0 -48L8 -41Z" fill="#f55c33"/><ellipse cx="-13" cy="-38" rx="2.5" ry="5" fill="#fff2bd"/><ellipse cx="13" cy="-37" rx="2.5" ry="5" fill="#fff2bd"/></g></defs>
 <g transform="translate(93 75) rotate(14)"><circle r="74" fill="#d94226"/><circle r="69" fill="#fb7448"/><use href="#lobe" transform="rotate(0)"/><use href="#lobe" transform="rotate(60)"/><use href="#lobe" transform="rotate(120)"/><use href="#lobe" transform="rotate(180)"/><use href="#lobe" transform="rotate(240)"/><use href="#lobe" transform="rotate(300)"/><circle r="14" fill="#ffce83"/></g></svg></div>
 
+<nav aria-label="Dashboard sections"><a href="#tabs">Favorites</a><a href="#seeds">Seed requests</a><a href="#activity">Activity</a><a href="#methods">Methods</a><a href="#sources">Sources</a></nav>
 <section id="tabs"><div class="row cap"><h2>Grower favorites</h2><span id="scope"></span></div>
+<p class="intro">Select a category to see the top rankings. Each card shows the leading variety and how many growers recommended it.</p>
 <div class="shelf" id="features"></div><div id="types"></div>
 <article class="rankings" id="favlist">
 <div class="row"><h3 id="favheading" tabindex="-1"></h3><a href="#tabs">↑ Choose a list</a></div>
-<p id="favsub" aria-live="polite"></p><a id="favlink"></a>
+<p class="question" id="favquestion"></p>
+<p id="favsub" aria-live="polite"></p>
+<p id="favcontext" class="context"></p>
+<details id="favwhy"><summary>How we ranked this list</summary><div id="favrules"></div><a id="favlink"></a></details>
 <table aria-labelledby="favheading"><thead id="favhead"></thead><tbody id="favbody"></tbody></table>
-<p id="favempty" hidden>No entries met the reporting threshold for this view.</p></article>
+<p id="favempty" hidden>No entries met the reporting threshold for this view.</p>
+<div class="tools"><a href="#tabs">↑ Change list</a><a href="#seeds">Seed requests ↓</a></div></article>
 </section>
-<section id="seeds"><div class="row cap"><h2>Seed requests</h2><span id="period"></span></div>
-<div id="metrics" class="metrics"></div>
+<section id="seeds"><div class="row cap"><h2>Seed requests</h2></div>
+<p class="intro">Choose total demand, growth in interest or the latest Saturday. These lists count seed requests, which may include varieties people have never grown.</p>
 <div class="shelf" id="demand"></div>
 <article class="rankings" id="seedlist">
 <div class="row"><h3 id="seedheading" tabindex="-1"></h3><a href="#seeds">↑ Choose a list</a></div>
-<p id="seedsub" aria-live="polite"></p><a id="seedlink"></a>
-<table aria-labelledby="seedheading"><thead id="seedhead"></thead><tbody id="seedbody"></tbody></table>
-<p id="seedempty" hidden>No entries met the reporting threshold for this view.</p></article>
-<article><div class="row"><h3>Saturday activity</h3><select id="measure" aria-label="Weekly measure"><option value="2">Seed requests</option><option value="1">Seekers</option><option value="3">Varieties</option><option value="4">First appearances</option></select></div>
-<p>Each bar represents one <a href="#saturdays">Seed Seeking Saturday thread</a>. Select a bar for its totals.</p><div id="chart" class="chart"></div><div class="axis" id="axis"></div><output id="detail" aria-live="polite"></output></article>
+<p class="question" id="seedquestion"></p>
+<p id="seedsub" aria-live="polite"></p>
+<p id="seedcontext" class="context"></p>
+<details id="seedwhy"><summary>How we ranked this list</summary><div id="seedrules"></div><a id="seedlink"></a></details>
+<div id="metrics" class="metrics" hidden></div><table aria-labelledby="seedheading"><thead id="seedhead"></thead><tbody id="seedbody"></tbody></table>
+<p id="seedempty" hidden>No entries met the reporting threshold for this view.</p>
+<div class="tools"><a href="#seeds">↑ Change list</a><a href="#activity">Saturday activity ↓</a></div></article>
+<article id="activity"><div class="row"><h3>Saturday activity</h3><select id="measure" aria-label="Weekly measure"><option value="2">Seed requests</option><option value="1">Seekers</option><option value="3">Varieties</option><option value="4">First appearances</option></select></div>
+<p>Select a bar or date for that Saturday’s totals. The variety rankings above stay on their own dates.</p><div id="chart" class="chart"></div><div class="axis" id="axis"></div><div id="weekPick"><button id="earlier" aria-label="Previous Saturday">←</button><select id="week" aria-label="Saturday date"></select><button id="later" aria-label="Next Saturday">→</button><button id="latest">Latest</button></div><output id="detail" aria-live="polite"></output></article>
 </section>
 <section id="methods"><h2>How rankings work</h2>
 <div class="guide">
@@ -106,7 +143,7 @@ article{border-radius:5px}#features{scroll-margin-top:20px}
 <p>We count visible top-level requests. A seeker is someone who asked for at least one identifiable variety. If a grower asks for three different varieties, that gives us one seeker and three requests. Repeat requests for the same variety count once per grower each Saturday.</p>
 <p>We combine known spelling variants and skip ambiguous names. A first appearance is the first counted request in this archive.</p></article>
 <article><h3>Weekly and cumulative demand</h3>
-<p><b>This week</b> shows varieties requested by at least three seekers. Share is the percentage of that Saturday’s seekers who requested the variety. Shares can add up to more than 100%.</p>
+<p><b>Latest Saturday</b> shows varieties requested by at least three seekers. Share is the percentage of that Saturday’s seekers who requested the variety. Shares can add up to more than 100%.</p>
 <p><b>Most sought</b> adds up requests across reviewed Saturdays. A grower can count again next week. Three requests qualify a variety, and more weeks break ties. Open threads appear only in the weekly view and activity chart.</p></article>
 <article><h3>Rising interest</h3>
 <p>For each period we divide a variety’s requests by the sum of weekly seeker counts. We subtract the preceding eight Saturdays’ share from the latest four reviewed Saturdays’ share. A move from 2% to 5% is a gain of 3 percentage points (pp).</p>
@@ -126,14 +163,19 @@ article{border-radius:5px}#features{scroll-margin-top:20px}
 <a href="#tabs">Back to rankings ↑</a></section>
 <footer>Independent community summary · Selected discussions only · Only aggregate results are shown. Grower names, profiles and comments stay private.</footer>
 </main>
-<script type="application/json" id="data">{"weeks":[["2026-07-04",90,428,353,353,52],["2026-07-11",72,332,296,199,30],["2026-07-18",91,421,353,228,42],["2026-07-25",84,382,316,171,42],["2026-08-01",70,324,273,143,28],["2026-08-08",78,368,301,138,45],["2026-08-15",91,424,336,165,55],["2026-08-22",78,354,294,146,37],["2026-08-29",75,353,272,112,42],["2026-09-05",65,295,253,100,26],["2026-09-12",92,429,344,147,53],["2026-09-19",69,323,261,80,39],["2026-09-26",87,401,290,117,61],["2026-10-03",83,379,303,116,46],["2026-10-10",87,411,343,138,40],["2026-10-17",97,433,349,107,37],["2026-10-24",87,388,310,114,42],["2026-10-31",81,370,319,104,33],["2026-11-07",66,292,262,86,23],["2026-11-14",70,304,267,98,29],["2026-11-21",69,312,281,116,23],["2026-11-28",67,286,258,87,22],["2026-12-05",66,293,262,88,20],["2026-12-12",84,358,311,115,37],["2026-12-19",64,287,254,75,26]],"open":true,"through":"2026-12-12","week":[["Caramel Lake",4,6.25],["Goat Bag",4,6.25],["Lime in the Coconut",3,4.688],["Rudy",3,4.688],["SUCR x25",3,4.688]],"season":[["Lime in the Coconut",143,24],["Burnt Sugar",76,21],["Datterino Gold Ivory",61,20],["Peg O' My Heart",59,20],["Sofia's Sweet Caramel",54,19],["Ongweh Ias",53,19],["Big Cheef",51,19],["Bee's Knees",48,21],["Swisher Sweet",44,15],["J'Adore",41,19]],"rising":[["Sugar Bear MD",2.0979,6],["Maggie Valley Hog",1.9916,7],["Aunt Swarlo's Delight Orange",1.794,6],["Fred's Tie Dye",1.7483,5],["Dwarf Ochre Heart",1.7483,5],["Rudy",1.7483,5],["Microberry",1.5963,5],["Peg O' My Heart",1.3688,10],["Abbattista",1.338,6],["Black Strawberry",1.2923,5]],"picks":{"Overall":[["Cherokee Purple",20,4],["Black Krim",17,3],["Sungold",17,2],["Pineapple",16,3],["Nano's Meatball",9,5],["Cowboy",9,3],["Rosella Purple",8,6],["Paul Robeson",8,5],["Mortgage Lifter",8,3],["Pink Berkeley Tie Dye",8,3]],"cherry":[["Sungold",17,2],["Black Cherry",6,3],["Dancing Green Fingers",5,4],["Sun Sugar",4,1],["Mexico midget",3,3],["Hungry Like the Wolf",3,2],["Prairie Fire",3,2],["Pixie Fire",3,1]],"dwarf":[["Nano's Meatball",9,5],["Rosella Purple",8,6],["Tasmanian Chocolate",6,3],["Raspberry Beret",5,3],["Dwarf Confetti",4,2],["purple heartthrob",4,2],["Purple Rain",4,2],["Purple Reign",3,3],["Uluru Ochre",3,2]],"micro dwarf":[["Pa's Pride",5,4],["Vilma",3,3]],"Forever":[["Cherokee Purple",16,1],["Sungold",16,1],["Black Krim",14,1],["Pineapple",14,1],["Mortgage Lifter",7,1],["Pink Berkeley Tie Dye",7,1],["Green Zebra",4,1],["Sun Sugar",4,1],["Amish Paste",3,1],["Black Cherry",3,1],["Brandywine",3,1],["Carbon",3,1],["Early Girl",3,1],["German Johnson",3,1],["San Marzano",3,1],["Suffer Well",3,1]],"Season standouts":[["Cowboy",8,1],["Misora",5,2],["Sigulda Süda",4,1],["Dancing Green Fingers",3,2],["Ongweh Ias",3,2],["Tupelo Honey",3,2],["Apricot Zebra",3,1],["Malachite Box",3,1]]},"sources":[["2026-07-03","Determinate and dwarf tomatoes for taste and yield","Specialty",95],["2026-07-08","Favorite tiny tomatoes","Specialty",17],["2026-08-14","Forever tomatoes growers plant year after year","Open",137],["2026-08-17","Midseason standouts and disappointments","Seasonal",24],["2026-09-13","Best tomato personally grown and tasted and why","Open",166],["2026-09-20","Season surprises that exceeded or fell short of expectations","Seasonal",218],["2026-09-21","Dwarfs and compact varieties for containers","Specialty",11],["2026-09-23","Sweet thin-skinned micro dwarfs with good yields","Specialty",22],["2026-11-30","Favorite varieties for flavor and production","Open",17]],"indexed":30,"coverage":[9,707,"2026-07-03","2026-11-30"],"subsets":{"Forever":[2],"Season standouts":[3,5]},"checked":"2026-12-20"}</script>
+<script type="application/json" id="data">{"weeks":[["2026-07-04",90,428,353,353,52],["2026-07-11",72,332,296,199,30],["2026-07-18",91,421,353,228,42],["2026-07-25",84,382,316,171,42],["2026-08-01",70,324,273,143,28],["2026-08-08",78,368,301,138,45],["2026-08-15",91,424,336,165,55],["2026-08-22",78,354,294,146,37],["2026-08-29",75,353,272,112,42],["2026-09-05",65,295,253,100,26],["2026-09-12",92,429,344,147,53],["2026-09-19",69,323,261,80,39],["2026-09-26",87,401,290,117,61],["2026-10-03",83,379,303,116,46],["2026-10-10",87,411,343,138,40],["2026-10-17",97,433,349,107,37],["2026-10-24",87,388,310,114,42],["2026-10-31",81,370,319,104,33],["2026-11-07",66,292,262,86,23],["2026-11-14",70,304,267,98,29],["2026-11-21",69,312,281,116,23],["2026-11-28",67,286,258,87,22],["2026-12-05",66,293,262,88,20],["2026-12-12",84,358,311,115,37],["2026-12-19",64,287,254,75,26]],"open":true,"through":"2026-12-12","week":[["Caramel Lake",4,6.25],["Goat Bag",4,6.25],["Lime in the Coconut",3,4.688],["Rudy",3,4.688],["SUCR x25",3,4.688]],"season":[["Lime in the Coconut",143,24],["Burnt Sugar",76,21],["Datterino Gold Ivory",61,20],["Peg O' My Heart",59,20],["Sofia's Sweet Caramel",54,19],["Ongweh Ias",53,19],["Big Cheef",51,19],["Bee's Knees",48,21],["Swisher Sweet",44,15],["J'Adore",41,19]],"rising":[["Sugar Bear MD",2.0979,6],["Maggie Valley Hog",1.9916,7],["Aunt Swarlo's Delight Orange",1.794,6],["Fred's Tie Dye",1.7483,5],["Dwarf Ochre Heart",1.7483,5],["Rudy",1.7483,5],["Microberry",1.5963,5],["Peg O' My Heart",1.3688,10],["Abbattista",1.338,6],["Black Strawberry",1.2923,5]],"shares":[[0.0,2.1],[0.46,2.45],[0.3,2.1],[0.0,1.75],[0.0,1.75],[0.0,1.75],[0.15,1.75],[2.13,3.5],[0.76,2.1],[0.46,1.75]],"picks":{"Overall":[["Cherokee Purple",20,4],["Black Krim",17,3],["Sungold",17,2],["Pineapple",16,3],["Nano's Meatball",9,5],["Cowboy",9,3],["Rosella Purple",8,6],["Paul Robeson",8,5],["Mortgage Lifter",8,3],["Pink Berkeley Tie Dye",8,3]],"cherry":[["Sungold",17,2],["Black Cherry",6,3],["Dancing Green Fingers",5,4],["Sun Sugar",4,1],["Mexico midget",3,3],["Hungry Like the Wolf",3,2],["Prairie Fire",3,2],["Pixie Fire",3,1]],"dwarf":[["Nano's Meatball",9,5],["Rosella Purple",8,6],["Tasmanian Chocolate",6,3],["Raspberry Beret",5,3],["Dwarf Confetti",4,2],["purple heartthrob",4,2],["Purple Rain",4,2],["Purple Reign",3,3],["Uluru Ochre",3,2]],"micro dwarf":[["Pa's Pride",5,4],["Vilma",3,3]],"Forever":[["Cherokee Purple",16,1],["Sungold",16,1],["Black Krim",14,1],["Pineapple",14,1],["Mortgage Lifter",7,1],["Pink Berkeley Tie Dye",7,1],["Green Zebra",4,1],["Sun Sugar",4,1],["Amish Paste",3,1],["Black Cherry",3,1],["Brandywine",3,1],["Carbon",3,1],["Early Girl",3,1],["German Johnson",3,1],["San Marzano",3,1],["Suffer Well",3,1]],"Season standouts":[["Cowboy",8,1],["Misora",5,2],["Sigulda Süda",4,1],["Dancing Green Fingers",3,2],["Ongweh Ias",3,2],["Tupelo Honey",3,2],["Apricot Zebra",3,1],["Malachite Box",3,1]]},"sources":[["2026-07-03","Determinate and dwarf tomatoes for taste and yield","Specialty",95],["2026-07-08","Favorite tiny tomatoes","Specialty",17],["2026-08-14","Forever tomatoes growers plant year after year","Open",137],["2026-08-17","Midseason standouts and disappointments","Seasonal",24],["2026-09-13","Best tomato personally grown and tasted and why","Open",166],["2026-09-20","Season surprises that exceeded or fell short of expectations","Seasonal",218],["2026-09-21","Dwarfs and compact varieties for containers","Specialty",11],["2026-09-23","Sweet thin-skinned micro dwarfs with good yields","Specialty",22],["2026-11-30","Favorite varieties for flavor and production","Open",17]],"indexed":30,"coverage":[9,707,"2026-07-03","2026-11-30"],"subsets":{"Forever":[2],"Season standouts":[3,5]},"checked":"2026-12-20"}</script>
 <script>
 const el=id=>document.getElementById(id),d=JSON.parse(el('data').textContent),w=d.weeks,last=w.at(-1);
 const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 el('stamp').textContent='Updated '+fmt(d.checked);
-el('period').textContent='Seed Seeking Saturday · '+fmt(last[0])+(d.open?' · In progress':'');
+const links=Array.from(document.querySelectorAll('nav a'));
+function locate(){
+ const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=95).pop()||links[0];
+ for(const a of links)if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+}
+window.addEventListener('scroll',locate,{passive:true});locate();
 ['Seekers','Requests','Varieties','First appearances'].forEach((s,i)=>{const n=node('div','');n.append(node('strong',last[i+1]),node('span',s));el('metrics').append(n)});
 el('scope').textContent=d.sources.length+' discussions · '+d.coverage[1]+' comments and replies';
 const reviewed=w.filter(x=>x[0]<=d.through);
@@ -168,17 +210,49 @@ function render(i,panel,title){
  const a=[d.week,d.rising,d.season,d.picks[panel]][i];
 
  part('heading').textContent=title;
+ const questions={
+  Overall:'Which varieties did growers recommend most often?',
+  Forever:'Which tomatoes would growers plant year after year?',
+  'Season standouts':'Which tomatoes stood out or exceeded expectations this season?',
+  cherry:'Which cherry tomatoes did growers recommend most often?',
+  dwarf:'Which dwarf varieties did growers recommend most often?',
+  'micro dwarf':'Which micro dwarfs did growers recommend most often?'
+ };
+ const earlier=reviewed.slice(-12,-4),recent=reviewed.slice(-4);
+ part('question').textContent=['Which seeds did the most people ask for on '+fmt(last[0])+'?',
+  'Which varieties gained the most interest among seed seekers?',
+  'Which seeds drew the most requests across the archive?',questions[panel]][i];
  part('sub').textContent=[
- 'Seed Seeking Saturday · '+fmt(last[0])+(d.open?' (open)':'')+'. Share is the percentage of this week’s seekers requesting each variety.',
- 'Gain in seeker share, in percentage points. We compare the latest four Saturdays ('+span(reviewed.slice(-4))+') with the previous eight ('+span(reviewed.slice(-12,-4))+'). Requests cover the latest four.',
- 'Total requests across '+reviewed.length+' reviewed Seed Seeking Saturdays from '+fmt(w[0][0])+' through '+fmt(d.through)+'. Weeks shows how often the variety appeared.',
- total+' comments and replies reviewed in '+posts.length+(posts.length===1?' discussion on ':' discussions from ')+span(posts)+'. '+(posts.length===1?posts[0][1]+'. ':'')+'Each grower counts once per variety. The Threads column shows how many discussions included an endorsement.'][i];
- const tr=node('tr','');for(const h of ['Rank','Variety',...([['Seekers','Share'],['Gain (pp)','Requests'],['Requests','Weeks'],['Growers','Threads']][i])])tr.append(node('th',h));
+  'Share is the percentage of the '+last[1]+' seekers who asked for that variety. Each person counts once per variety.',
+  'The arrow shows how a variety’s share of seekers changed. We rank by the gain in percentage points (pp).',
+  'One grower asking for the same variety on three Saturdays counts as three requests. Weeks shows how many Saturdays included a request.',
+  'Each grower counts once per variety. The Threads column counts discussions where someone recommended the variety.' ][i];
+ part('context').textContent=[
+  'Seed Seeking Saturday · '+fmt(last[0])+(d.open?' · Still open, totals may change':' · Reviewed'),
+  'Prior 8 weeks · '+span(earlier)+'\nRecent 4 weeks · '+span(recent),
+  reviewed.length+' reviewed Saturdays · '+span(reviewed)+(d.open?' · Open week excluded':''),
+  total+' comments and replies reviewed · '+posts.length+(posts.length===1?' discussion · ':' discussions · ')+span(posts)][i];
+ el('metrics').hidden=i!==0;
+ part('why').open=false;
+ const rules=part('rules');
+ rules.replaceChildren(node('p',[
+  'We count visible top-level requests for identifiable varieties. A variety needs at least three seekers. Each person may request several varieties, so shares can total more than 100%.',
+  'For each period, we divide requests for a variety by the sum of weekly seeker counts. A change from 2% to 5% adds 3 percentage points. We include positive gains with at least five requests across two or more recent weeks. The request count covers the recent four weeks. We calculate gains before rounding.',
+  'We combine known spellings and count one request per person, variety and Saturday. A variety needs three requests. More weeks break ties. Repeat requests can move a variety up the list.',
+  'We count personal recommendations and positive surprises equally. We skip conflicting reports, wish lists and likes. At least three growers must recommend a variety. More supporting threads break ties. We estimate distinct growers by display name.' ][i]));
+ if(i===3){
+  if(['cherry','dwarf','micro dwarf'].includes(panel))rules.append(node('p','We filter by known variety types. Some varieties still lack a type label.'));
+  rules.append(node('b','Discussions reviewed'));
+  const list=node('ul','');for(const [day,topic] of posts)list.append(node('li',fmt(day)+' · '+topic));rules.append(list);
+ }
+ rules.append(node('p',(i===0||i===3?'We show the top ten ranks, including ties.':'We show up to ten varieties.')+' Bar lengths compare each result with the leader in this list.'));
+ const tr=node('tr','');for(const h of ['Rank','Variety',...([['Seekers','Share'],['Gain (pp)','Recent requests'],['Requests','Weeks'],['Growers','Threads']][i])])tr.append(node('th',h));
  part('head').replaceChildren(tr);part('body').replaceChildren();part('empty').hidden=a.length>0;
  let rank=0;
  a.forEach(([name,x,y],j)=>{
   if(!j||x!==a[j-1][1]||(i>=2&&y!==a[j-1][2]))rank=j+1;
-  const r=node('tr',''),cell=node('td',name),bar=node('i','');bar.style.width=(100*x/a[0][1])+'%';cell.append(bar);
+  const r=node('tr',''),cell=node('td',name),bar=node('i','');if(i===1){const compare=node('span',d.shares[j].map(v=>v.toFixed(2)+'%').join(' → '));compare.className='shift';cell.append(compare)}
+  bar.style.width=(100*x/a[0][1])+'%';cell.append(bar);
   r.append(node('td',rank),cell,node('td',i===1?'+'+x.toFixed(2):x),node('td',i===0?y.toFixed(2)+'%':y));part('body').append(r)
  });
 }
@@ -191,9 +265,9 @@ function card(id,title,i,panel){
  const joint=leaders.length>1;
  const label=leaders.length>2?leaders.length+' tied leaders':leaders.map(row=>row[0]).join(' & ');
  const summary=!rows.length?'Below reporting threshold':[
-   n+' seekers', '+'+Number(n).toFixed(2)+' pp · '+m+' recent requests',
+   n+' seekers'+(joint?' each':'')+' · '+fmt(last[0])+(d.open?' (open)':''), d.shares[0]?.map(v=>v.toFixed(2)+'%').join(' → ')+' of seekers',
    n+' requests in '+m+' weeks',n+' growers'+(joint?'':' · '+m+(m===1?' thread':' threads'))
- ][i]+(joint?' each':'');
+ ][i]+(joint&&i!==0?' each':'');
  const btn=node('button','');btn.className='tile';
  btn.append(node('b',title),node('strong',label||'No qualifiers'),node('span',summary));
  btn.setAttribute('aria-controls',group+'list');
@@ -214,18 +288,32 @@ card('types','Dwarf',3,'dwarf');
 card('types','Micro dwarf',3,'micro dwarf');
 card('demand','Most sought',2);
 card('demand','Rising interest',1);
-card('demand','This week',0);
+card('demand','Latest Saturday',0);
+let selected=w.length-1;
+const week=el('week');
+for(let i=selected;i>=0;i--)week.add(new Option(fmt(w[i][0]),String(i)));
+function selectWeek(i){
+ selected=i;week.value=String(i);
+ el('earlier').disabled=i===0;el('later').disabled=el('latest').disabled=i===w.length-1;
+ Array.from(el('chart').children).forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
+ const [day,n,r,v,f]=w[i],k=Number(el('measure').value);
+ const defs=['','people requested at least one identifiable variety','requests counted once per person and variety','different varieties requested','varieties requested for the first time in this archive'];
+ el('detail').replaceChildren(node('b',fmt(day)+(day>d.through?' (open)':'')+' · '+w[i][k]+' '+defs[k]),node('span',n+' seekers · '+r+' requests · '+v+' varieties · '+f+' first appearances'));
+}
+week.onchange=()=>selectWeek(Number(week.value));
+el('earlier').onclick=()=>selectWeek(selected-1);
+el('later').onclick=()=>selectWeek(selected+1);
+el('latest').onclick=()=>selectWeek(w.length-1);
 function chart(){
  const k=Number(el('measure').value),max=Math.max(...w.map(x=>x[k]));
  el('chart').replaceChildren();
  w.forEach(([day,n,r,v,f],i)=>{
  const b=node('button',''),s=node('span','');s.style.height=100*w[i][k]/max+'%';b.append(s);
  b.title=fmt(day)+' · '+w[i][k]+' '+el('measure').selectedOptions[0].text;b.setAttribute('aria-label',b.title);
- b.onclick=()=>{for(const t of el('chart').children)t.setAttribute('aria-pressed',String(t===b));
- el('detail').textContent=fmt(day)+(d.open&&i===w.length-1?' (open)':'')+' · '+n+' seekers · '+r+' requests · '+v+' varieties · '+f+' first appearances'};
+ b.onclick=()=>selectWeek(i);
  el('chart').append(b)
  });
- el('chart').lastElementChild.click();
+ selectWeek(selected);
  el('axis').replaceChildren(node('span',fmt(w[0][0])),node('span',fmt(last[0])))
 }
 el('measure').onchange=chart;chart();
