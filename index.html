@@ -7,24 +7,99 @@
 *{box-sizing:border-box}body{margin:0;background:#f9f6ed;color:#193e32;font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1080px,93%);margin:auto;padding:26px 0}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #c6cdbf;padding-bottom:16px}header b,small{font-size:12px;letter-spacing:.11em;text-transform:uppercase}h1,h2,h3,strong{font-family:Georgia,serif;font-weight:400;line-height:1.08;margin:0}h1{font-size:clamp(32px,6vw,68px);letter-spacing:-.055em}h2{font-size:32px;letter-spacing:-.03em}h3{font-size:24px}p,footer{color:#51665b}p{margin:10px 0 16px}.hero{display:flex;align-items:center;justify-content:space-between;padding:28px 0 20px}.hero p{margin-bottom:0}.hero svg{width:clamp(88px,17vw,168px);flex:none}.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#174735;color:white;border-radius:15px;padding:23px;gap:20px}.metrics strong{font-size:36px;display:block}.metrics span{color:#d6e7d8;font-size:14px}nav{justify-content:flex-start;margin:24px 0 14px;gap:6px}button,select{font:inherit;cursor:pointer;border:1px solid #c5cfc3;background:white;color:inherit;padding:9px 14px;border-radius:24px}button:hover,select:hover{border-color:#194632}button[aria-pressed=true]{background:#194632;color:white}article{background:#fffefa;border:1px solid #dce0d6;border-radius:15px;padding:25px;margin-bottom:16px;break-inside:avoid}table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:11px 6px;border-bottom:1px solid #e3e7dc}th{color:#51665b;font-size:13px}th:nth-child(2),td:nth-child(2){text-align:left;width:55%}td:first-child{text-align:center;width:7%;color:#66796d}td:nth-child(2){font-weight:600}td:nth-child(3){font-weight:700}i{display:block;height:5px;border-radius:3px;margin-top:6px;background:#d46242}.chart{height:155px;display:flex;align-items:stretch;gap:4px;margin-top:24px}.chart button{flex:1;display:flex;align-items:flex-end;padding:0;border:none;background:#eef1e8;border-radius:4px}.chart span{width:100%;background:#588367;border-radius:4px}.chart button[aria-pressed=true] span{background:#ce5231}.axis{display:flex;justify-content:space-between;font-size:13px;color:#506859;margin:7px 0 14px}output{display:block;background:#f1f3e9;padding:14px;border-radius:8px}summary{cursor:pointer;font-weight:600}footer{font-size:13px;margin:24px 0}details{margin-top:18px}#period{color:#984121;font-weight:600;font-size:14px}#sub{font-size:14px} @media(max-width:620px){.metrics{grid-template-columns:repeat(2,1fr);padding:17px}article{padding:16px}button,select{font-size:14px;padding:8px 10px}td,th{font-size:13px;padding:10px 4px}th:nth-child(2),td:nth-child(2){width:44%}.chart{gap:2px}.hero svg{width:60px}.hero{padding:20px 0}header small{letter-spacing:0}h2{font-size:27px}}@media print{nav,select,.hero svg{display:none}*{print-color-adjust:exact}article{padding:10px}th,td{padding:5px}main{padding:0}}
 a{color:#185941;text-underline-offset:3px;font-weight:600}
 #sub{margin-bottom:4px}#sourceLink{font-size:14px;display:inline-block;margin-bottom:12px}
-section{scroll-margin-top:12px}section h2{margin:30px 0 15px}
+section{scroll-margin-top:12px}section h2{margin:30px 0 15px}.cap h2{margin:0}
 .guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}
 .guide article{margin:0}.guide p:last-child{margin-bottom:0}
 .directory{break-inside:auto}.entry{display:grid;grid-template-columns:115px 1fr auto;gap:12px;padding:10px 0;border-top:1px solid #dce0d6;break-inside:avoid}
 .entry span{font-size:14px;color:#51665b}.entry b{font-weight:600}
 @media(max-width:620px){.entry{grid-template-columns:1fr auto;gap:3px}.entry b{grid-column:1/-1;grid-row:2}.hero svg{display:none}}
 @media print{.guide{display:block}.guide article{margin-bottom:8px}h2,h3{break-after:avoid}}
+body{background:#faf7ed;color:#153e32}main{max-width:1140px;width:92%}
+header{border-color:#183c30}header b,small{font-weight:700;font-size:11px}small{color:#a63721}
+.mast{display:flex;align-items:center;justify-content:space-between;padding:20px 0 24px;border-bottom:3px double #214637}
+.mast svg{width:16%;max-width:157px}.mast a,nav a{font-size:13px}
+h1{margin:6px 0 9px;font-size:clamp(34px,6.4vw,81px)}
+.cap{margin:21px 0 12px}.cap span,#period{font-size:13px;color:#495f52;font-weight:500}
+.shelf,#types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{position:relative;min-width:0;overflow-wrap:anywhere;text-align:left;border:0;border-radius:4px;padding:18px;background:#e5ebdb;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tile:hover,.tile:focus-visible{outline:2px solid #173e31;outline-offset:2px}
+.tile:after{content:'↘';position:absolute;right:12px;top:10px;font-size:19px}
+.tile b{font-size:11px;letter-spacing:.09em;text-transform:uppercase;padding-right:16px}
+.tile strong{font-size:clamp(23px,2.6vw,33px);letter-spacing:-.035em;margin:6px 0}
+.tile span{font-size:13px;margin-top:auto}
+#features .tile:first-child{background:#183f32;color:white}
+#features .tile:nth-child(2){background:#ab3924;color:white}
+#features .tile:last-child{background:#f7d891;color:#4f3213}
+#types{margin-top:10px;grid-template-columns:repeat(3,minmax(0,1fr))}#types .tile,#demand .tile{background:transparent;border:1px solid #b3bcae}
+#types .tile{padding:12px 16px;gap:0}#types strong{font-size:22px}#types b,#demand b{color:#973e26}
+#demand .tile{background:#fffdf7;border-top:3px solid #31674d}
+.metrics{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;background:transparent;padding:10px 0;border-bottom:1px solid #b3bcae;border-radius:0}
+.metrics strong,.metrics span{display:inline;color:#3c594f;font:14px system-ui}.metrics strong{font-weight:700;margin-right:4px}
+article{border-radius:5px}#features{scroll-margin-top:20px}
+@media(max-width:700px){.shelf,#types{grid-template-columns:1fr;gap:6px}.mast svg{width:22%}.tile,#types .tile{padding:12px 14px;gap:2px}.tile strong,#types strong{margin:2px 0;font-size:23px}.cap{gap:4px}.mast small{font-size:9px}.mast a{font-size:12px}header{gap:3px}.metrics{display:grid;grid-template-columns:1fr 1fr}}
+
+
+.mast a{display:inline-block;margin:4px 14px 0 0}
+.mast h1{letter-spacing:-.045em}
+.tile[aria-pressed=true]{outline:2px solid #193e32;outline-offset:2px}
+.tile:focus-visible{outline:3px solid #2866a6;outline-offset:3px}
+.tile[aria-pressed=true]:after{content:'✓'}
+.tile strong{font-weight:400}
+#types .tile,#demand .tile{color:#153e32}
+#types .tile:hover,#demand .tile:hover{background:#edf0df}
+#types,#demand{margin:14px 0}
+.rankings{scroll-margin-top:12px;border-top:3px solid #1e503e}
+.rankings p,.rankings a{font-size:14px}
+.rankings p{margin-bottom:4px}
+.rankings table{margin-top:10px}
+.rankings td:nth-child(2){overflow-wrap:anywhere}
+.rankings i{height:4px;background:#ba4427}
+#seeds{border-top:3px double #315d47;margin-top:30px}
+.chart button{min-width:0}
+@media(max-width:700px){
+ .mast h1{font-size:clamp(32px,8vw,43px)}
+ .mast svg{flex:none;width:20%}
+ #features,#types{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #features .tile:first-child,#types .tile:last-child{grid-column:1/-1}
+ #types{margin-top:10px}
+ .tile b{font-size:10px;letter-spacing:.055em}
+ .tile:after{right:8px;top:7px}
+ .tile strong,#types strong{font-size:21px}
+ .tile span{font-size:12px}
+ .rankings{padding:14px 10px}
+ .rankings td,.rankings th{padding:9px 3px}
+ .rankings td:nth-child(2),.rankings th:nth-child(2){width:auto}
+ .rankings th:first-child{width:30px}
+}
+@media print{.shelf,#types,.mast a,.rankings .row a{display:none}.rankings{break-inside:auto}tr{break-inside:avoid}}
 </style></head><body><main>
 <header><b>Tomato Lover’s Collective &amp; Swap</b><small id="stamp"></small></header>
-<div class="hero"><div><h1>TLC Tomato Dashboard</h1><p><span id="range"></span> · Selected TLC discussions</p>
-<p><a href="#methods">How rankings work</a> &nbsp;·&nbsp; <a href="#sources">Source threads</a></p></div>
-<svg viewBox="0 0 180 130" aria-hidden="true"><path d="M19 117 Q90 102 173 116 Q109 132 19 117" fill="#dadccc"/><g transform="rotate(-12 78 69)"><ellipse cx="71" cy="70" rx="61" ry="50" fill="#bd4027"/><ellipse cx="46" cy="66" rx="35" ry="42" fill="#df5830"/><ellipse cx="80" cy="69" rx="31" ry="49" fill="#ef653c"/><path d="M64 31Q40 12 21 24L51 33 31 45 64 38 85 56 78 35 116 36 84 26 91 14 70 26 69 3 60 4Z" fill="#22553c"/></g><circle cx="138" cy="89" r="34" fill="#e6961d"/><circle cx="145" cy="83" r="26" fill="#ffbf45"/><path d="M139 64l-21-4 13 10-8 8 16-6 18 7-11-13 9-10-13 5 3-15-6-1z" fill="#316047"/></svg></div>
-<div id="period"></div><div id="metrics" class="metrics"></div>
-<nav id="tabs" aria-label="Ranking"></nav>
-<article><div class="row"><h2 id="heading"></h2><select id="category" hidden aria-label="Favorites category"></select></div><p id="sub" aria-live="polite"></p><a id="sourceLink"></a>
-<table><thead id="head"></thead><tbody id="body"></tbody></table><p id="empty" hidden>No entries met the reporting threshold for this view.</p></article>
+<div class="mast"><div><small>THE GROWERS’ EDITION &nbsp; / &nbsp; <span id="range"></span></small>
+<h1>TLC Tomato Dashboard</h1>
+<a href="#seeds">Seed requests ↓</a><a href="#methods">How rankings work</a><a href="#sources">Source threads</a></div>
+<svg viewBox="0 0 180 150" aria-hidden="true"><defs><g id="lobe"><path d="M0 -9 Q-40 -2 -35 -37 Q-30 -67 0 -62 Q33 -59 30 -32 Q27 -9 0 -9" fill="#ac3020"/><path d="M-20 -27 Q-20 -54 0 -51 Q18 -48 18 -30 L0 -20Z" fill="#ffac52"/>
+<path d="M0 -12L-8 -41L0 -48L8 -41Z" fill="#f55c33"/><ellipse cx="-13" cy="-38" rx="2.5" ry="5" fill="#fff2bd"/><ellipse cx="13" cy="-37" rx="2.5" ry="5" fill="#fff2bd"/></g></defs>
+<g transform="translate(93 75) rotate(14)"><circle r="74" fill="#d94226"/><circle r="69" fill="#fb7448"/><use href="#lobe" transform="rotate(0)"/><use href="#lobe" transform="rotate(60)"/><use href="#lobe" transform="rotate(120)"/><use href="#lobe" transform="rotate(180)"/><use href="#lobe" transform="rotate(240)"/><use href="#lobe" transform="rotate(300)"/><circle r="14" fill="#ffce83"/></g></svg></div>
+
+<section id="tabs"><div class="row cap"><h2>Grower favorites</h2><span id="scope"></span></div>
+<div class="shelf" id="features"></div><div id="types"></div>
+<article class="rankings" id="favlist">
+<div class="row"><h3 id="favheading" tabindex="-1"></h3><a href="#tabs">↑ Choose a list</a></div>
+<p id="favsub" aria-live="polite"></p><a id="favlink"></a>
+<table aria-labelledby="favheading"><thead id="favhead"></thead><tbody id="favbody"></tbody></table>
+<p id="favempty" hidden>No entries met the reporting threshold for this view.</p></article>
+</section>
+<section id="seeds"><div class="row cap"><h2>Seed requests</h2><span id="period"></span></div>
+<div id="metrics" class="metrics"></div>
+<div class="shelf" id="demand"></div>
+<article class="rankings" id="seedlist">
+<div class="row"><h3 id="seedheading" tabindex="-1"></h3><a href="#seeds">↑ Choose a list</a></div>
+<p id="seedsub" aria-live="polite"></p><a id="seedlink"></a>
+<table aria-labelledby="seedheading"><thead id="seedhead"></thead><tbody id="seedbody"></tbody></table>
+<p id="seedempty" hidden>No entries met the reporting threshold for this view.</p></article>
 <article><div class="row"><h3>Saturday activity</h3><select id="measure" aria-label="Weekly measure"><option value="2">Seed requests</option><option value="1">Seekers</option><option value="3">Varieties</option><option value="4">First appearances</option></select></div>
 <p>Each bar represents one <a href="#saturdays">Seed Seeking Saturday thread</a>. Select a bar for its totals.</p><div id="chart" class="chart"></div><div class="axis" id="axis"></div><output id="detail" aria-live="polite"></output></article>
+</section>
 <section id="methods"><h2>How rankings work</h2>
 <div class="guide">
 <article><h3>Seed requests</h3>
@@ -55,12 +130,12 @@ section{scroll-margin-top:12px}section h2{margin:30px 0 15px}
 <script>
 const el=id=>document.getElementById(id),d=JSON.parse(el('data').textContent),w=d.weeks,last=w.at(-1);
 const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-const tabs=['This week','Rising interest','Most sought','Grower favorites'];
+
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 el('stamp').textContent='Updated '+fmt(d.checked);
 el('period').textContent='Seed Seeking Saturday · '+fmt(last[0])+(d.open?' · In progress':'');
 ['Seekers','Requests','Varieties','First appearances'].forEach((s,i)=>{const n=node('div','');n.append(node('strong',last[i+1]),node('span',s));el('metrics').append(n)});
-Object.keys(d.picks).forEach(x=>el('category').add(new Option(x[0].toUpperCase()+x.slice(1),x)));
+el('scope').textContent=d.sources.length+' discussions · '+d.coverage[1]+' comments and replies';
 const reviewed=w.filter(x=>x[0]<=d.through);
 const span=rows=>fmt(rows[0][0])+(rows.length>1?' to '+fmt(rows.at(-1)[0]):'');
 const month=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
@@ -83,33 +158,63 @@ d.sources.forEach(([day,title,kind,count],j)=>{
  const panel=Object.keys(d.subsets).find(p=>d.subsets[p].includes(j));
  entry('topics',fmt(day),title+' · '+(panel||kind),count+' reviewed');
 });
-function render(i){
- const panel=el('category').value;
+function render(i,panel,title){
+ const part=id=>el((i===3?'fav':'seed')+id);
  const posts=d.subsets[panel]?.map(j=>d.sources[j])||d.sources;
  const total=posts.reduce((sum,row)=>sum+row[3],0);
- const link=el('sourceLink');
+ const link=part('link');
  link.href=i===3?'#discussions':'#saturdays';
  link.textContent=i===3?'See discussion topics and dates':'See Seed Seeking Saturday dates';
- const a=[d.week,d.rising,d.season,d.picks[el('category').value]][i];
- el('category').hidden=i!==3;
- el('heading').textContent=tabs[i]+(i===3?' · '+panel:'');
- el('sub').textContent=[
+ const a=[d.week,d.rising,d.season,d.picks[panel]][i];
+
+ part('heading').textContent=title;
+ part('sub').textContent=[
  'Seed Seeking Saturday · '+fmt(last[0])+(d.open?' (open)':'')+'. Share is the percentage of this week’s seekers requesting each variety.',
  'Gain in seeker share, in percentage points. We compare the latest four Saturdays ('+span(reviewed.slice(-4))+') with the previous eight ('+span(reviewed.slice(-12,-4))+'). Requests cover the latest four.',
  'Total requests across '+reviewed.length+' reviewed Seed Seeking Saturdays from '+fmt(w[0][0])+' through '+fmt(d.through)+'. Weeks shows how often the variety appeared.',
  total+' comments and replies reviewed in '+posts.length+(posts.length===1?' discussion on ':' discussions from ')+span(posts)+'. '+(posts.length===1?posts[0][1]+'. ':'')+'Each grower counts once per variety. The Threads column shows how many discussions included an endorsement.'][i];
  const tr=node('tr','');for(const h of ['Rank','Variety',...([['Seekers','Share'],['Gain (pp)','Requests'],['Requests','Weeks'],['Growers','Threads']][i])])tr.append(node('th',h));
- el('head').replaceChildren(tr);el('body').replaceChildren();el('empty').hidden=a.length>0;
+ part('head').replaceChildren(tr);part('body').replaceChildren();part('empty').hidden=a.length>0;
  let rank=0;
  a.forEach(([name,x,y],j)=>{
   if(!j||x!==a[j-1][1]||(i>=2&&y!==a[j-1][2]))rank=j+1;
   const r=node('tr',''),cell=node('td',name),bar=node('i','');bar.style.width=(100*x/a[0][1])+'%';cell.append(bar);
-  r.append(node('td',rank),cell,node('td',i===1?'+'+x.toFixed(2):x),node('td',i===0?y.toFixed(2)+'%':y));el('body').append(r)
+  r.append(node('td',rank),cell,node('td',i===1?'+'+x.toFixed(2):x),node('td',i===0?y.toFixed(2)+'%':y));part('body').append(r)
  });
- Array.from(el('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
 }
-tabs.forEach((t,i)=>{const b=node('button',t);b.onclick=()=>render(i);el('tabs').append(b)});
-el('category').onchange=()=>render(3);
+const groups={fav:[],seed:[]};
+function card(id,title,i,panel){
+ const isFav=i===3,group=isFav?'fav':'seed';
+ const rows=isFav?d.picks[panel]:[d.week,d.rising,d.season][i];
+ const leaders=rows.filter(row=>row[1]===rows[0][1]&&(i<2||row[2]===rows[0][2]));
+ const [name,n,m]=rows[0]||[];
+ const joint=leaders.length>1;
+ const label=leaders.length>2?leaders.length+' tied leaders':leaders.map(row=>row[0]).join(' & ');
+ const summary=!rows.length?'Below reporting threshold':[
+   n+' seekers', '+'+Number(n).toFixed(2)+' pp · '+m+' recent requests',
+   n+' requests in '+m+' weeks',n+' growers'+(joint?'':' · '+m+(m===1?' thread':' threads'))
+ ][i]+(joint?' each':'');
+ const btn=node('button','');btn.className='tile';
+ btn.append(node('b',title),node('strong',label||'No qualifiers'),node('span',summary));
+ btn.setAttribute('aria-controls',group+'list');
+ btn.setAttribute('aria-pressed','false');
+ groups[group].push(btn);el(id).append(btn);
+ function activate(){
+  render(i,panel,title);
+  for(const item of groups[group])item.setAttribute('aria-pressed',String(item===btn));
+ }
+ btn.onclick=()=>{activate();el(group+'heading').focus({preventScroll:true});el(group+'list').scrollIntoView()};
+ if(groups[group].length===1)activate();
+}
+card('features','Overall favorites',3,'Overall');
+card('features','Season standouts',3,'Season standouts');
+card('features','Forever favorites',3,'Forever');
+card('types','Cherry',3,'cherry');
+card('types','Dwarf',3,'dwarf');
+card('types','Micro dwarf',3,'micro dwarf');
+card('demand','Most sought',2);
+card('demand','Rising interest',1);
+card('demand','This week',0);
 function chart(){
  const k=Number(el('measure').value),max=Math.max(...w.map(x=>x[k]));
  el('chart').replaceChildren();
@@ -123,5 +228,5 @@ function chart(){
  el('chart').lastElementChild.click();
  el('axis').replaceChildren(node('span',fmt(w[0][0])),node('span',fmt(last[0])))
 }
-el('measure').onchange=chart;render(0);chart();
+el('measure').onchange=chart;chart();
 </script></body></html>
