@@ -130,7 +130,6 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
 @media print{#types{display:none}}
 #growFind:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px;margin:16px 0;font-size:14px}
 #findPlant{padding:9px 12px;font:16px system-ui;border-radius:6px;border:none;width:min(100%,260px)}
-#collapseGrow{color:white;font-weight:600;background:none;border:1px solid #ffffff70;border-radius:20px;padding:6px 12px}
 #grow li[hidden]{display:none}
 #growFind,#beds,#keepers,#trials{scroll-margin-top:16px}
 @media print{#growFind:not([hidden]){display:none}}
@@ -171,9 +170,6 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
  #legend{font-size:12px}
  #grow .beds p{min-height:auto}
 }
-.growTools{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 0}
-#expandGrow{color:#153e32;background:#f7d891;border:none;font-weight:700;padding:11px 18px;border-radius:24px}
-#expandGrow:hover{background:#ffe9bb}
 #grow summary{color:#fffaf0;cursor:pointer;font-size:14px}
 #grow details{background:none;padding:0;border:0;margin:0}
 #grow details p{font-size:14px;margin-top:12px}
@@ -185,27 +181,61 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
  .beds{grid-template-columns:1fr;gap:8px}
  #grow li{font-size:14px;padding:5px 0}
  #grow li span{font-size:12px}
- #grow p,.growTools{font-size:13px}
+ #grow p{font-size:13px}
 }
-@media print{#grow .beds[hidden]{display:grid}#grow,#grow *{color:#153e32!important;background:white}#grow li{break-inside:avoid}#grow .plot,.growTools{display:none}}
+@media print{#grow,#grow *{color:#153e32!important;background:white}#grow li{break-inside:avoid}#grow .plot,}
+.shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:14px}
+#openGuide{margin:0;font-size:inherit;background:#194632;color:#fffdf7;padding:7px 15px;border-radius:24px;text-decoration:none}
+#openGuide:hover{background:#92371f}
+.shortcuts #santaShortcut:not([hidden]){margin:0}
+main.guidePage > :is(.mast,nav,#numbers,section:not(#grow)){display:none}
+#grow[hidden]{display:none}
+#grow{margin-top:16px}
+.returnHome{display:inline-block;margin:0 0 14px}
+#beds+.returnHome{margin:22px 0 0}
+#grow .plot{max-width:245px}
+#grow .cover h2{font-size:clamp(36px,4.6vw,60px)}
+#tabs .cap{margin-bottom:14px}
+#tabs:focus,#guideTitle:focus{outline:none}
+.mast{padding-top:14px}
+@media(max-width:700px){
+ main{padding-top:12px}
+ header{padding-bottom:9px;gap:2px}
+ header b,header small{font-size:10px}
+ .mast{padding:10px 0}
+ .mast small,.mast p{display:none}
+ .mast svg{width:14%}
+ .mast h1{font-size:clamp(22px,6.8vw,36px);margin:0}
+ .shortcuts{font-size:12px;gap:3px 9px;margin-top:5px}
+ .shortcuts #santaShortcut:not([hidden]){font-size:12px}
+ #openGuide{padding:8px 10px}
+ #numbers{margin:12px 0 16px;row-gap:9px}
+ #numbers strong{font-size:24px}
+ #numbers span{margin-top:2px}
+ #tabs .cap{margin-bottom:10px}
+ #grow .cover h2{font-size:clamp(30px,8vw,46px)}
+ #grow .plot{max-width:460px}
+}
+@media(max-width:370px){.mast svg{display:none}}
 </style></head><body><main>
 <header><b>Tomato Lover’s Collective &amp; Swap</b><small id="stamp"></small></header>
 <div class="mast"><div><small>THE GROWERS’ EDITION &nbsp; / &nbsp; <span id="range"></span></small>
 <h1>TLC Tomato Dashboard</h1>
-<p>What TLC growers recommend and which seeds they’re looking for.</p><a id="santaShortcut" hidden href="#holiday">Santa Wish List ↓</a></div>
+<p>What TLC growers recommend and which seeds they’re looking for.</p><div class="shortcuts"><a id="openGuide" href="#grow">2027 Perfect Grow List →</a><a id="santaShortcut" hidden href="#holiday">Santa Wish List ↓</a></div></div>
 <svg viewBox="0 0 180 150" aria-hidden="true"><defs><g id="lobe"><path d="M0 -9 Q-40 -2 -35 -37 Q-30 -67 0 -62 Q33 -59 30 -32 Q27 -9 0 -9" fill="#ac3020"/><path d="M-20 -27 Q-20 -54 0 -51 Q18 -48 18 -30 L0 -20Z" fill="#ffac52"/>
 <path d="M0 -12L-8 -41L0 -48L8 -41Z" fill="#f55c33"/><ellipse cx="-13" cy="-38" rx="2.5" ry="5" fill="#fff2bd"/><ellipse cx="13" cy="-37" rx="2.5" ry="5" fill="#fff2bd"/></g></defs>
 <g transform="translate(93 75) rotate(14)"><circle r="74" fill="#d94226"/><circle r="69" fill="#fb7448"/><use href="#lobe" transform="rotate(0)"/><use href="#lobe" transform="rotate(60)"/><use href="#lobe" transform="rotate(120)"/><use href="#lobe" transform="rotate(180)"/><use href="#lobe" transform="rotate(240)"/><use href="#lobe" transform="rotate(300)"/><circle r="14" fill="#ffce83"/></g></svg></div>
 
-<nav aria-label="Dashboard sections"><a href="#grow">Grow list</a><a href="#tabs">Favorites</a><a href="#seeds">Seeds</a><a href="#activity">Weekly</a><a href="#methods">Methods</a><a href="#sources">Sources</a></nav>
+<nav aria-label="Dashboard sections"><a href="#tabs">Favorites</a><a href="#seeds">Seeds</a><a href="#activity">Weekly</a><a href="#methods">Methods</a><a href="#sources">Sources</a></nav>
 <div id="numbers" aria-label="Archive totals"></div>
-<section id="grow" aria-labelledby="guideTitle">
+<section id="grow" hidden aria-labelledby="guideTitle">
+<a class="returnHome" href="#tabs">← Back to dashboard rankings</a>
 <div class="cover">
 <div>
 <small>Seasonal planting guide &nbsp; / &nbsp; <span id="mix"></span></small>
-<h2 id="guideTitle">TLC 2027<br>Perfect Grow&nbsp;List</h2>
-<p>Build your garden around community favorites and leave room for discoveries from the seed swap.</p>
-<div class="growTools"><button id="expandGrow" aria-controls="beds growFind" aria-expanded="false"></button></div>
+<h2 id="guideTitle" tabindex="-1">TLC 2027<br>Perfect Grow&nbsp;List</h2>
+<p>There’s no such thing as a perfect grow list, but this is our best attempt at making one. We hope you find something that inspires you.</p>
+
 </div>
 <div class="plot">
 <svg viewBox="0 0 22 22" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
@@ -224,19 +254,20 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
 <p id="growWindow"></p>
 <p>Gains are in percentage points (pp). Requests can signal curiosity about an older variety too. No endorsement is required for a discovery. The mix updates whenever the dashboard is rebuilt with new data.</p>
 <a href="#seeds">See seed rankings</a> · <a href="#sources">View source threads</a></details>
-<div id="growFind" hidden>
+<div id="growFind">
 <input type="search" id="findPlant" placeholder="Find a variety" aria-label="Find a variety in the grow list">
 <span id="matches" role="status"></span>
 <a href="#keepers">Favorites ↓</a><a href="#trials">Discoveries ↓</a>
-<button id="collapseGrow">Close list</button>
+
 </div>
-<div class="beds" id="beds" hidden>
+<div class="beds" id="beds">
 <div><h3 id="keepers"></h3><p>Alphabetical by variety · Growers who endorsed it</p><ul id="known"></ul></div>
 <div><h3 id="trials"></h3><p>Alphabetical by variety · Change in request share in percentage points (pp)</p><ul id="fresh"></ul></div>
 </div>
+<a class="returnHome" href="#tabs">← Back to dashboard rankings</a>
 </section>
-<section id="tabs"><div class="row cap"><h2>Grower favorites</h2><span id="scope"></span></div>
-<p class="intro">Choose a list to see the rankings. Filter all-time and yearly favorites by cherry, dwarf or micro dwarf.</p>
+<section id="tabs" tabindex="-1"><div class="row cap"><h2>Grower favorites</h2><span id="scope"></span></div>
+
 <div class="shelf" id="features"></div>
 <article class="rankings" id="favlist">
 <div id="types" role="group" aria-label="Filter favorites by type"></div>
@@ -357,19 +388,24 @@ function filterPlants(){
  el('matches').textContent=hits+' of '+totalPicks;
 }
 findPlant.oninput=filterPlants;
-const toggle=el('expandGrow');
-toggle.textContent='Browse all '+totalPicks+' varieties ↓';
-toggle.onclick=()=>{
- const open=el('beds').hidden;
- el('beds').hidden=!open;
- toggle.setAttribute('aria-expanded',String(open));
- toggle.textContent=open?'Close grow list':'Browse all '+totalPicks+' varieties ↓';
- el('growFind').hidden=!open;
- findPlant.value='';filterPlants();
- el(open?'growFind':'grow').scrollIntoView({block:'start'});
- if(open){el('growFind').tabIndex=-1;el('growFind').focus({preventScroll:true})}else toggle.focus({preventScroll:true});
-};
-el('collapseGrow').onclick=()=>toggle.click();
+filterPlants();
+const homeTitle=document.title;
+function showPage(){
+ const target=location.hash.slice(1);
+ const guide=['grow','keepers','trials','known','fresh','recipe','beds','growFind'].includes(target);
+ const root=document.querySelector('main');
+ const changed=guide===el('grow').hidden;
+ root.classList.toggle('guidePage',guide);
+ el('grow').hidden=!guide;
+ document.title=guide?'TLC 2027 Perfect Grow List · TLC Tomato Dashboard':homeTitle;
+ if(changed){
+  if(guide || target==='tabs')el(guide?'guideTitle':'tabs').focus({preventScroll:true});
+  if(target==='grow'||!target)window.scrollTo(0,0);
+  else if(el(target))el(target).scrollIntoView();
+  locate();
+ }
+}
+window.addEventListener('hashchange',showPage);
 const lastFriday=new Date(reviewed.at(-1)[0]+'T12:00:00Z');
 lastFriday.setUTCDate(lastFriday.getUTCDate()+6);
 el('growWindow').textContent='Recent requests cover '+fmt(reviewed.at(-4)[0])+' through '+fmt(lastFriday.toISOString().slice(0,10))+'. '+specials.filter(e=>e.included&&e.week>=reviewed.at(-4)[0]).map(e=>eventName(e)+' counts in this period.').join(' ');
@@ -597,5 +633,5 @@ function chart(){
  selectWeek(selected);
  el('axis').replaceChildren(node('span',fmt(w[0][0])),node('span',fmt(timeline.at(-1).values[0])))
 }
-el('measure').onchange=chart;chart();
+el('measure').onchange=chart;chart();showPage();
 </script></body></html>
