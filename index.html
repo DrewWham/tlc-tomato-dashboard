@@ -105,6 +105,13 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
 #weeklyRows tr[data-leading]{background:#f1f3e9}
 #activity .chart{height:120px}
 @media print{#overall{display:none}}
+.holiday{background:#fffaf0;border-top:4px solid #a33420;margin:20px 0}
+.holiday small{color:#96351d}.holiday h2{margin:6px 0}
+.wishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:8px;margin:15px 0}
+.wishes div{background:#e8efdd;padding:12px;border-radius:5px}
+.wishes strong{font-size:22px;display:block;margin-bottom:6px}
+.chart button.special span{background:repeating-linear-gradient(45deg,#9f3828,#9f3828 5px,#ffc46f 5px,#ffc46f 9px)}
+.chart button.special[aria-pressed=true]{outline:2px solid #183e31}
 </style></head><body><main>
 <header><b>Tomato Lover’s Collective &amp; Swap</b><small id="stamp"></small></header>
 <div class="mast"><div><small>THE GROWERS’ EDITION &nbsp; / &nbsp; <span id="range"></span></small>
@@ -115,6 +122,7 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
 <g transform="translate(93 75) rotate(14)"><circle r="74" fill="#d94226"/><circle r="69" fill="#fb7448"/><use href="#lobe" transform="rotate(0)"/><use href="#lobe" transform="rotate(60)"/><use href="#lobe" transform="rotate(120)"/><use href="#lobe" transform="rotate(180)"/><use href="#lobe" transform="rotate(240)"/><use href="#lobe" transform="rotate(300)"/><circle r="14" fill="#ffce83"/></g></svg></div>
 
 <nav aria-label="Dashboard sections"><a href="#tabs">Favorites</a><a href="#seeds">Seed requests</a><a href="#activity">Weekly</a><a href="#methods">Methods</a><a href="#sources">Sources</a></nav>
+<div id="holiday"></div>
 <section id="tabs"><div class="row cap"><h2>Grower favorites</h2><span id="scope"></span></div>
 <p class="intro">Select a category to see the top rankings. Each card shows the leading variety and how many growers recommended it.</p>
 <div class="shelf" id="features"></div><div id="types"></div>
@@ -145,27 +153,27 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
 <div class="row weeklyTitle"><h3 id="selectedDate"></h3><button id="overall">Most sought overall ↑</button></div>
 <p id="weeklyRule"></p>
 <table aria-labelledby="selectedDate" aria-describedby="weeklyRule"><thead><tr><th>Rank</th><th>Variety</th><th>Seekers</th><th>Share</th></tr></thead><tbody id="weeklyRows"></tbody></table>
-<p id="weeklyEmpty" hidden>No variety reached three seekers that Saturday.</p>
-<div class="tools"><a href="#weekPick">↑ Choose another Saturday</a><a href="#weeklyMethod">How weekly rankings work</a></div></article>
+<p id="weeklyEmpty" hidden>No variety reached three seekers in this thread.</p>
+<div class="tools"><a href="#weekPick">↑ Choose another date</a><a href="#weeklyMethod">How weekly rankings work</a></div></article>
 </section>
 <section id="methods"><h2>How rankings work</h2>
 <div class="guide">
 <article><h3>Seed requests</h3>
-<p>We count visible top-level requests. A seeker is someone who asked for at least one identifiable variety. If a grower asks for three different varieties, that gives us one seeker and three requests. Repeat requests for the same variety count once per grower each Saturday.</p>
+<p>On regular Saturdays we count visible top-level requests. A seeker is someone who asked for at least one identifiable variety. If a grower asks for three different varieties, that gives us one seeker and three requests. Repeat requests for the same variety count once per grower each Saturday.</p>
 <p>We combine known spelling variants and skip ambiguous names. A first appearance is the first counted request in this archive.</p></article>
 <article id="weeklyMethod"><h3>Weekly and cumulative demand</h3>
-<p><b>Weekly rankings</b> show the top ten ranks with at least three seekers each. Ties share a rank and can extend the list beyond ten varieties. Latest Saturday shows the newest entry. Changing the chart measure leaves rankings sorted by seeker count. Share is the percentage of that Saturday’s seekers who requested the variety. Shares can add up to more than 100%.</p>
-<p><b>Most sought</b> adds up requests across reviewed Saturdays. A grower can count again next week. Three requests qualify a variety, and more weeks break ties. Open Saturdays appear in weekly results and the chart. We exclude them from cumulative demand and rising interest.</p></article>
+<p><b>Weekly rankings</b> show the top ten ranks with at least three seekers each. Ties share a rank and can extend the list beyond ten varieties. Latest Saturday shows the newest regular Saturday. Changing the chart measure leaves rankings sorted by seeker count. Share is the percentage of that Saturday’s seekers who requested the variety. Shares can add up to more than 100%.</p>
+<p><b>Most sought</b> adds up requests across reviewed seed-seeking events. A grower can count again in another event. Three requests qualify a variety, and more events break ties. Open threads appear in weekly results and the chart. We exclude them from cumulative demand and rising interest.</p></article>
 <article><h3>Rising interest</h3>
-<p>For each period we divide a variety’s requests by the sum of weekly seeker counts. We subtract the preceding eight Saturdays’ share from the latest four reviewed Saturdays’ share. A move from 2% to 5% is a gain of 3 percentage points (pp).</p>
-<p>We rank positive gains with at least five requests across at least two recent Saturdays. A rise can reflect repeat seekers.</p></article>
+<p>For each period we divide a variety’s requests by the sum of seeker counts across the included threads. We subtract the preceding eight weeks’ share from the latest four reviewed weeks’ share. A move from 2% to 5% is a gain of 3 percentage points (pp).</p>
+<p>We rank positive gains with at least five requests across at least two recent weeks. A rise can reflect repeat seekers.</p></article>
 <article><h3>Grower favorites</h3>
 <p>Personal favorites, recommendations and positive surprises count equally. We exclude wish lists, seed requests, likes and conflicting reports. Each grower counts once per variety across the selected discussions. We use display names to estimate distinct growers, so people with identical names can be counted together.</p>
 <p>At least three growers must endorse a variety. More supporting threads break ties. Cherry, dwarf and micro dwarf use available variety tags, which are incomplete. Focused questions can give some types more exposure.</p></article>
 </div></section>
 <section id="sources"><h2>Source threads</h2>
 <p>These are selected Facebook discussions in Tomato Lover’s Collective &amp; Swap. Dates refer to posts. Growers may describe earlier seasons. Only visible responses were reviewed, so results reflect volunteers and may change as people reply.</p>
-<article id="saturdays"><h3>Seed Seeking Saturday!</h3>
+<article id="saturdays"><h3>Seed-seeking events</h3>
 <p id="weekSummary"></p><div id="dates"></div></article>
 <article class="directory" id="discussions"><h3>Favorites and recommendations</h3>
 <p id="discussionSummary"></p>
@@ -174,13 +182,16 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
 <a href="#tabs">Back to rankings ↑</a></section>
 <footer>Independent community summary · Selected discussions only · Only aggregate results are shown. Grower names, profiles and comments stay private.</footer>
 </main>
-<script type="application/json" id="data">{"weeks":[["2026-07-04",90,428,353,353,52],["2026-07-11",72,332,296,199,30],["2026-07-18",91,421,353,228,42],["2026-07-25",84,382,316,171,42],["2026-08-01",70,324,273,143,28],["2026-08-08",78,368,301,138,45],["2026-08-15",91,424,336,165,55],["2026-08-22",78,354,294,146,37],["2026-08-29",75,353,272,112,42],["2026-09-05",65,295,253,100,26],["2026-09-12",92,429,344,147,53],["2026-09-19",69,323,261,80,39],["2026-09-26",87,401,290,117,61],["2026-10-03",83,379,303,116,46],["2026-10-10",87,411,343,138,40],["2026-10-17",97,433,349,107,37],["2026-10-24",87,388,310,114,42],["2026-10-31",81,370,319,104,33],["2026-11-07",66,292,262,86,23],["2026-11-14",70,304,267,98,29],["2026-11-21",69,312,281,116,23],["2026-11-28",67,286,258,87,22],["2026-12-05",66,293,262,88,20],["2026-12-12",84,358,311,115,37],["2026-12-19",64,287,254,75,26]],"open":true,"through":"2026-12-12","week":[["Caramel Lake",4,6.25],["Goat Bag",4,6.25],["Lime in the Coconut",3,4.688],["Rudy",3,4.688],["SUCR x25",3,4.688]],"archive":[[["J'Adore",6,6.667],["Burnt Sugar",5,5.556],["Accordion Cherry",4,4.444],["Black Strawberry",4,4.444],["Malapine",4,4.444],["Prune Ibirapuera",4,4.444],["Allure Micro Dwarf",3,3.333],["Black Cherry",3,3.333],["Brad's Atomic Grape",3,3.333],["Costoluto Fiorentino",3,3.333],["Dwarf Mallee Rose",3,3.333],["Elves of the Puzzlewood Forest",3,3.333],["Kellogg's Breakfast",3,3.333],["Strawberry Lemonade",3,3.333]],[["Bacon Lettuce and This",4,5.556],["Adelaide Festival",3,4.167],["Dwarf Confetti",3,4.167],["Malapine",3,4.167],["Prune Ibirapuera",3,4.167]],[["Burnt Sugar",6,6.593],["Cowboy",6,6.593],["Datterino Gold Ivory",6,6.593],["Lime in the Coconut",5,5.495],["Cherokee Purple",4,4.396],["Mortgage Lifter",4,4.396],["Abanillas",3,3.297],["Apricot Brandywine",3,3.297],["Beem Me Up",3,3.297],["Misora",3,3.297],["Nano's Meatball",3,3.297],["Prince Charming's Bastard",3,3.297],["Taiga",3,3.297]],[["Lime in the Coconut",6,7.143],["Big Cheef",5,5.952],["Cowboy",5,5.952],["Swisher Sweet",5,5.952],["Apricot Brandywine",4,4.762],["J'Adore",4,4.762],["Turtle Purple",4,4.762],["Cherokee Carbon",3,3.571],["Dwarf Rosella Purple",3,3.571],["Malapine",3,3.571],["Ongweh Ias",3,3.571],["Orange Hat",3,3.571]],[["Lime in the Coconut",7,10.0],["Prince Charming Bastard",6,8.571],["Turtle Purple",6,8.571],["Burnt Sugar",4,5.714],["Misora",4,5.714],["Suffer Well",4,5.714],["Big Cheef",3,4.286],["Datterino Gold Ivory",3,4.286],["Fred",3,4.286],["Sofia's Sweet Caramel",3,4.286]],[["Peg O' My Heart",6,7.692],["Sofia's Sweet Caramel",5,6.41],["Cherokee Purple",4,5.128],["Lime in the Coconut",4,5.128],["Purple Rain",4,5.128],["Tupelo Honey",4,5.128],["Turtle Purple",4,5.128],["J'Adore",3,3.846],["Japanese Trifle Black",3,3.846],["Pineapple",3,3.846],["Wesley's Garnet",3,3.846],["White Wedding",3,3.846]],[["Burnt Sugar",7,7.692],["Ongweh Ias",6,6.593],["Cowboy",5,5.495],["Cherokee Chocolate",4,4.396],["Lime in the Coconut",4,4.396],["Peg O' My Heart",4,4.396],["Rebel Starfighter",4,4.396],["Beall's Gourmet",3,3.297],["Bee's Knees",3,3.297],["Big Cheef",3,3.297],["Hazel Creek",3,3.297],["Malapine",3,3.297],["Nano's Meatball",3,3.297],["Shake the Disease",3,3.297],["Sofia's Sweet Caramel",3,3.297],["Solar Vortex",3,3.297],["Swisher Sweet",3,3.297],["Tupelo Honey",3,3.297],["Wesley's Garnet",3,3.297],["Wingo Wonder",3,3.297]],[["Ongweh Ias",6,7.692],["Bee's Knees",5,6.41],["Cherokee Carbon",5,6.41],["Brandywine Sudduth",4,5.128],["J'Adore",4,5.128],["Peg O' My Heart",4,5.128],["Suffer Well",4,5.128],["Big Cheef",3,3.846],["Burnt Sugar",3,3.846],["Datterino Gold Ivory",3,3.846],["Dieter's Legacy",3,3.846],["Ruby Orr",3,3.846]],[["Peg O' My Heart",9,12.0],["Big Cheef",8,10.667],["Bee's Knees",5,6.667],["Ongweh Ias",5,6.667],["Burnt Sugar",4,5.333],["Datterino Gold Ivory",4,5.333],["Dieter's Legacy",4,5.333],["Dolly Parton",4,5.333],["Lime in the Coconut",4,5.333],["Midnight Sun",4,5.333],["New Cheef",4,5.333]],[["Bee's Knees",4,6.154],["Dolly Parton",4,6.154],["Sofia's Sweet Caramel",4,6.154],["Uluru Ochre",4,6.154],["Adelaide Festival",3,4.615],["Big Cheef",3,4.615],["Blue Beauty",3,4.615],["J'Adore",3,4.615],["Lime in the Coconut",3,4.615],["Malapine",3,4.615],["Peg O' My Heart",3,4.615],["Wooly Kate",3,4.615]],[["Dieter's Legacy",11,11.957],["Datterino Gold Ivory",7,7.609],["Beall's Gourmet",6,6.522],["Ruby Orr",5,5.435],["SUCR x25",5,5.435],["Peg O' My Heart",4,4.348],["Cherokee Chocolate",3,3.261],["Cowboy",3,3.261],["J'Adore",3,3.261],["New Cheef",3,3.261],["Ongweh Ias",3,3.261],["Sart Roloise",3,3.261]],[["Datterino Gold Ivory",7,10.145],["Lime in the Coconut",5,7.246],["Burnt Sugar",4,5.797],["Pa's Pride",4,5.797],["Ruby Orr",4,5.797],["Big Cheef",3,4.348],["Dancing Green Fingers",3,4.348],["Dieter's Legacy",3,4.348],["Marmande",3,4.348],["Nano's Meatball",3,4.348],["Peg O' My Heart",3,4.348],["Sofia's Sweet Caramel",3,4.348],["The Chauffeur",3,4.348],["White zinger cherry",3,4.348]],[["Lime in the Coconut",25,28.736],["Ongweh Ias",7,8.046],["Dieter's Legacy",5,5.747],["Sofia's Sweet Caramel",5,5.747],["SUCR x25",5,5.747],["Turtle Purple",5,5.747],["Burnt Sugar",4,4.598],["Datterino Gold Ivory",4,4.598],["Big Cheef",3,3.448],["Hillbilly",3,3.448],["Rose De Berne",3,3.448],["Royal paste",3,3.448],["Swisher Sweet",3,3.448],["The Chauffeur",3,3.448]],[["Lime in the Coconut",15,18.072],["Datterino Gold Ivory",6,7.229],["Burnt Sugar",4,4.819],["Legs Diamond",4,4.819],["Rebel Starfighter Prime",4,4.819],["Swisher Sweet",4,4.819],["Bee's Knees",3,3.614],["Cowboy",3,3.614],["Heides Wicked Good",3,3.614],["Marmande",3,3.614],["Sofia's Sweet Caramel",3,3.614]],[["Lime in the Coconut",15,17.241],["Burnt Sugar",5,5.747],["New Cheef",4,4.598],["Peg O' My Heart",4,4.598],["Bee's Knees",3,3.448],["Datterino Gold Ivory",3,3.448],["Heides Wicked Good",3,3.448],["Hold Back The Rain",3,3.448],["Malachite Organza",3,3.448],["May's Green Pineapple",3,3.448],["Orange Atlas",3,3.448],["Piennolo Rosso",3,3.448]],[["Lime in the Coconut",13,13.402],["Burnt Sugar",8,8.247],["Edna’s Beefy Sweety",7,7.216],["Ruby Orr",6,6.186],["Amarillo de Ladrunan",5,5.155],["Beall's Gourmet",5,5.155],["Brianna",4,4.124],["Datterino Gold Ivory",4,4.124],["May's Green Pineapple",4,4.124],["Anna Margaret's Heart",3,3.093],["Edna's Beefy Sweetie",3,3.093],["New Cheef",3,3.093],["Ongweh Ias",3,3.093],["Pa's Pride",3,3.093],["Sgt. Pineapple",3,3.093],["SUCR x25",3,3.093],["Swisher Sweet",3,3.093],["Turtle Purple",3,3.093]],[["Lime in the Coconut",12,13.793],["Ghost of the Castle",6,6.897],["Swisher Sweet",6,6.897],["Dancing Green Fingers",5,5.747],["Burnt Sugar",4,4.598],["New Cheef",4,4.598],["Ongweh Ias",4,4.598],["A Marola",3,3.448],["Baron Munchausen",3,3.448],["Beall's Gourmet",3,3.448],["Bee's Knees",3,3.448],["Beenie",3,3.448],["Berg",3,3.448],["Pa’s Pride MD",3,3.448],["SUCR x25",3,3.448],["The Chauffeur",3,3.448]],[["Sofia's Sweet Caramel",5,6.173],["Swisher Sweet",5,6.173],["Burnt Sugar",4,4.938],["Cherokee Chocolate",4,4.938],["Datterino Gold Ivory",4,4.938],["Anna Margaret's Heart",3,3.704],["Beall's Gourmet",3,3.704],["Big Cheef",3,3.704],["Lime in the Coconut",3,3.704],["Pa's Pride",3,3.704],["SUCR x25",3,3.704]],[["Rosella Purple",5,7.576],["Dwarf Hawaiian Pineapple",4,6.061],["Solar Vortex",3,4.545],["Tree of Hearts",3,4.545]],[["Sofia's Sweet Caramel",5,7.143],["Lithium Sunset",4,5.714],["A Marola Cherry",3,4.286],["Burnt Sugar",3,4.286],["Cabomar",3,4.286]],[["Lithium Sunset",4,5.797],["Peg O' My Heart",4,5.797],["Dieter's Legacy",3,4.348],["Microberry",3,4.348],["Rudy",3,4.348],["Sofia's Sweet Caramel",3,4.348]],[["Lime in the Coconut",5,7.463],["Abbattista",3,4.478],["Maggie Valley Hog",3,4.478],["Peg O' My Heart",3,4.478]],[["Big Cheef",4,6.061],["Skykomish",4,6.061],["SUCR x25",4,6.061],["Swisher Sweet",4,6.061],["Amish Fisherman",3,4.545],["Anna Margaret's Heart",3,4.545],["New Cheef",3,4.545]],[["Beall's Gourmet",4,4.762],["Ongweh Ias",4,4.762],["Bee's Knees",3,3.571],["Maggie Valley Hog",3,3.571],["Misora",3,3.571],["New Cheef",3,3.571],["Swisher Sweet",3,3.571],["Uptown Funk",3,3.571]],[["Caramel Lake",4,6.25],["Goat Bag",4,6.25],["Lime in the Coconut",3,4.688],["Rudy",3,4.688],["SUCR x25",3,4.688]]],"season":[["Lime in the Coconut",143,24],["Burnt Sugar",76,21],["Datterino Gold Ivory",61,20],["Peg O' My Heart",59,20],["Sofia's Sweet Caramel",54,19],["Ongweh Ias",53,19],["Big Cheef",51,19],["Bee's Knees",48,21],["Swisher Sweet",44,15],["J'Adore",41,19]],"rising":[["Sugar Bear MD",2.0979,6],["Maggie Valley Hog",1.9916,7],["Aunt Swarlo's Delight Orange",1.794,6],["Fred's Tie Dye",1.7483,5],["Dwarf Ochre Heart",1.7483,5],["Rudy",1.7483,5],["Microberry",1.5963,5],["Peg O' My Heart",1.3688,10],["Abbattista",1.338,6],["Black Strawberry",1.2923,5]],"shares":[[0.0,2.1],[0.46,2.45],[0.3,2.1],[0.0,1.75],[0.0,1.75],[0.0,1.75],[0.15,1.75],[2.13,3.5],[0.76,2.1],[0.46,1.75]],"picks":{"Overall":[["Cherokee Purple",20,4],["Black Krim",17,3],["Sungold",17,2],["Pineapple",16,3],["Nano's Meatball",9,5],["Cowboy",9,3],["Rosella Purple",8,6],["Paul Robeson",8,5],["Mortgage Lifter",8,3],["Pink Berkeley Tie Dye",8,3]],"cherry":[["Sungold",17,2],["Black Cherry",6,3],["Dancing Green Fingers",5,4],["Sun Sugar",4,1],["Mexico midget",3,3],["Hungry Like the Wolf",3,2],["Prairie Fire",3,2],["Pixie Fire",3,1]],"dwarf":[["Nano's Meatball",9,5],["Rosella Purple",8,6],["Tasmanian Chocolate",6,3],["Raspberry Beret",5,3],["Dwarf Confetti",4,2],["purple heartthrob",4,2],["Purple Rain",4,2],["Purple Reign",3,3],["Uluru Ochre",3,2]],"micro dwarf":[["Pa's Pride",5,4],["Vilma",3,3]],"Forever":[["Cherokee Purple",16,1],["Sungold",16,1],["Black Krim",14,1],["Pineapple",14,1],["Mortgage Lifter",7,1],["Pink Berkeley Tie Dye",7,1],["Green Zebra",4,1],["Sun Sugar",4,1],["Amish Paste",3,1],["Black Cherry",3,1],["Brandywine",3,1],["Carbon",3,1],["Early Girl",3,1],["German Johnson",3,1],["San Marzano",3,1],["Suffer Well",3,1]],"Season standouts":[["Cowboy",8,1],["Misora",5,2],["Sigulda Süda",4,1],["Dancing Green Fingers",3,2],["Ongweh Ias",3,2],["Tupelo Honey",3,2],["Apricot Zebra",3,1],["Malachite Box",3,1]]},"sources":[["2026-07-03","Determinate and dwarf tomatoes for taste and yield","Specialty",95],["2026-07-08","Favorite tiny tomatoes","Specialty",17],["2026-08-14","Forever tomatoes growers plant year after year","Open",137],["2026-08-17","Midseason standouts and disappointments","Seasonal",24],["2026-09-13","Best tomato personally grown and tasted and why","Open",166],["2026-09-20","Season surprises that exceeded or fell short of expectations","Seasonal",218],["2026-09-21","Dwarfs and compact varieties for containers","Specialty",11],["2026-09-23","Sweet thin-skinned micro dwarfs with good yields","Specialty",22],["2026-11-30","Favorite varieties for flavor and production","Open",17]],"indexed":30,"coverage":[9,707,"2026-07-03","2026-11-30"],"subsets":{"Forever":[2],"Season standouts":[3,5]},"checked":"2026-12-20"}</script>
+<script type="application/json" id="data">{"weeks":[["2026-07-04",90,428,353,353,52],["2026-07-11",72,332,296,199,30],["2026-07-18",91,421,353,228,42],["2026-07-25",84,382,316,171,42],["2026-08-01",70,324,273,143,28],["2026-08-08",78,368,301,138,45],["2026-08-15",91,424,336,165,55],["2026-08-22",78,354,294,146,37],["2026-08-29",75,353,272,112,42],["2026-09-05",65,295,253,100,26],["2026-09-12",92,429,344,147,53],["2026-09-19",69,323,261,80,39],["2026-09-26",87,401,290,117,61],["2026-10-03",83,379,303,116,46],["2026-10-10",87,411,343,138,40],["2026-10-17",97,433,349,107,37],["2026-10-24",87,388,310,114,42],["2026-10-31",81,370,319,104,33],["2026-11-07",66,292,262,86,23],["2026-11-14",70,304,267,98,29],["2026-11-21",69,312,281,116,23],["2026-11-28",67,286,258,87,22],["2026-12-05",66,293,262,88,20],["2026-12-12",84,358,311,115,37],["2026-12-19",64,287,254,75,26]],"open":true,"through":"2026-12-12","week":[["Caramel Lake",4,6.25],["Goat Bag",4,6.25],["Lime in the Coconut",3,4.688],["Rudy",3,4.688],["SUCR x25",3,4.688]],"season":[["Lime in the Coconut",149,25],["Burnt Sugar",77,22],["Datterino Gold Ivory",66,21],["Peg O' My Heart",64,21],["Big Cheef",56,20],["Bee's Knees",55,22],["Ongweh Ias",54,20],["Sofia's Sweet Caramel",54,19],["J'Adore",45,20],["Swisher Sweet",45,16]],"rising":[["Rudy",2.8037,12],["Maggie Valley Hog",2.3478,12],["Sugar Bear MD",1.6355,7],["Verde de Las Landas",1.4019,6],["Peg O' My Heart",1.377,15],["Fred's Tie Dye",1.1682,5],["Dwarf Ochre Heart",1.1682,5],["SUCR x25",1.1434,14],["Aunt Swarlo's Delight Orange",1.0979,6],["Uptown Funk",1.0162,5]],"shares":[[0.0,2.8],[0.46,2.8],[0.0,1.64],[0.0,1.4],[2.13,3.5],[0.0,1.17],[0.0,1.17],[2.13,3.27],[0.3,1.4],[0.15,1.17]],"picks":{"Overall":[["Cherokee Purple",20,4],["Black Krim",17,3],["Sungold",17,2],["Pineapple",16,3],["Nano's Meatball",9,5],["Cowboy",9,3],["Rosella Purple",8,6],["Paul Robeson",8,5],["Mortgage Lifter",8,3],["Pink Berkeley Tie Dye",8,3]],"cherry":[["Sungold",17,2],["Black Cherry",6,3],["Dancing Green Fingers",5,4],["Sun Sugar",4,1],["Mexico midget",3,3],["Hungry Like the Wolf",3,2],["Prairie Fire",3,2],["Pixie Fire",3,1]],"dwarf":[["Nano's Meatball",9,5],["Rosella Purple",8,6],["Tasmanian Chocolate",6,3],["Raspberry Beret",5,3],["Dwarf Confetti",4,2],["purple heartthrob",4,2],["Purple Rain",4,2],["Purple Reign",3,3],["Uluru Ochre",3,2]],"micro dwarf":[["Pa's Pride",5,4],["Vilma",3,3]],"Forever":[["Cherokee Purple",16,1],["Sungold",16,1],["Black Krim",14,1],["Pineapple",14,1],["Mortgage Lifter",7,1],["Pink Berkeley Tie Dye",7,1],["Green Zebra",4,1],["Sun Sugar",4,1],["Amish Paste",3,1],["Black Cherry",3,1],["Brandywine",3,1],["Carbon",3,1],["Early Girl",3,1],["German Johnson",3,1],["San Marzano",3,1],["Suffer Well",3,1]],"Season standouts":[["Cowboy",8,1],["Misora",5,2],["Sigulda Süda",4,1],["Dancing Green Fingers",3,2],["Ongweh Ias",3,2],["Tupelo Honey",3,2],["Apricot Zebra",3,1],["Malachite Box",3,1]]},"sources":[["2026-07-03","Determinate and dwarf tomatoes for taste and yield","Specialty",95],["2026-07-08","Favorite tiny tomatoes","Specialty",17],["2026-08-14","Forever tomatoes growers plant year after year","Open",137],["2026-08-17","Midseason standouts and disappointments","Seasonal",24],["2026-09-13","Best tomato personally grown and tasted and why","Open",166],["2026-09-20","Season surprises that exceeded or fell short of expectations","Seasonal",218],["2026-09-21","Dwarfs and compact varieties for containers","Specialty",11],["2026-09-23","Sweet thin-skinned micro dwarfs with good yields","Specialty",22],["2026-11-30","Favorite varieties for flavor and production","Open",17]],"indexed":30,"coverage":[9,707,"2026-07-03","2026-11-30"],"subsets":{"Forever":[2],"Season standouts":[3,5]},"checked":"2026-12-20","specials":[{"date":"2026-12-18","week":"2026-12-12","reviewed":true,"included":true,"seekers":142,"first":173,"requests":630,"varieties":477,"rows":[["Bee's Knees",7,4.93],["Goat Bag",7,4.93],["Rudy",7,4.93],["A Marola",6,4.225],["Gingerbread",6,4.225],["Lime in the Coconut",6,4.225],["Astiana",5,3.521],["Big Cheef",5,3.521],["Datterino Gold Ivory",5,3.521],["Maggie Valley Hog",5,3.521],["New Cheef",5,3.521],["Peg O' My Heart",5,3.521],["SUCR x25",5,3.521]]}],"archive":[[["J'Adore",6,6.667],["Burnt Sugar",5,5.556],["Accordion Cherry",4,4.444],["Black Strawberry",4,4.444],["Malapine",4,4.444],["Prune Ibirapuera",4,4.444],["Allure Micro Dwarf",3,3.333],["Black Cherry",3,3.333],["Brad's Atomic Grape",3,3.333],["Costoluto Fiorentino",3,3.333],["Dwarf Mallee Rose",3,3.333],["Elves of the Puzzlewood Forest",3,3.333],["Kellogg's Breakfast",3,3.333],["Strawberry Lemonade",3,3.333]],[["Bacon Lettuce and This",4,5.556],["Adelaide Festival",3,4.167],["Dwarf Confetti",3,4.167],["Malapine",3,4.167],["Prune Ibirapuera",3,4.167]],[["Burnt Sugar",6,6.593],["Cowboy",6,6.593],["Datterino Gold Ivory",6,6.593],["Lime in the Coconut",5,5.495],["Cherokee Purple",4,4.396],["Mortgage Lifter",4,4.396],["Abanillas",3,3.297],["Apricot Brandywine",3,3.297],["Beem Me Up",3,3.297],["Misora",3,3.297],["Nano's Meatball",3,3.297],["Prince Charming's Bastard",3,3.297],["Taiga",3,3.297]],[["Lime in the Coconut",6,7.143],["Big Cheef",5,5.952],["Cowboy",5,5.952],["Swisher Sweet",5,5.952],["Apricot Brandywine",4,4.762],["J'Adore",4,4.762],["Turtle Purple",4,4.762],["Cherokee Carbon",3,3.571],["Dwarf Rosella Purple",3,3.571],["Malapine",3,3.571],["Ongweh Ias",3,3.571],["Orange Hat",3,3.571]],[["Lime in the Coconut",7,10.0],["Prince Charming Bastard",6,8.571],["Turtle Purple",6,8.571],["Burnt Sugar",4,5.714],["Misora",4,5.714],["Suffer Well",4,5.714],["Big Cheef",3,4.286],["Datterino Gold Ivory",3,4.286],["Fred",3,4.286],["Sofia's Sweet Caramel",3,4.286]],[["Peg O' My Heart",6,7.692],["Sofia's Sweet Caramel",5,6.41],["Cherokee Purple",4,5.128],["Lime in the Coconut",4,5.128],["Purple Rain",4,5.128],["Tupelo Honey",4,5.128],["Turtle Purple",4,5.128],["J'Adore",3,3.846],["Japanese Trifle Black",3,3.846],["Pineapple",3,3.846],["Wesley's Garnet",3,3.846],["White Wedding",3,3.846]],[["Burnt Sugar",7,7.692],["Ongweh Ias",6,6.593],["Cowboy",5,5.495],["Cherokee Chocolate",4,4.396],["Lime in the Coconut",4,4.396],["Peg O' My Heart",4,4.396],["Rebel Starfighter",4,4.396],["Beall's Gourmet",3,3.297],["Bee's Knees",3,3.297],["Big Cheef",3,3.297],["Hazel Creek",3,3.297],["Malapine",3,3.297],["Nano's Meatball",3,3.297],["Shake the Disease",3,3.297],["Sofia's Sweet Caramel",3,3.297],["Solar Vortex",3,3.297],["Swisher Sweet",3,3.297],["Tupelo Honey",3,3.297],["Wesley's Garnet",3,3.297],["Wingo Wonder",3,3.297]],[["Ongweh Ias",6,7.692],["Bee's Knees",5,6.41],["Cherokee Carbon",5,6.41],["Brandywine Sudduth",4,5.128],["J'Adore",4,5.128],["Peg O' My Heart",4,5.128],["Suffer Well",4,5.128],["Big Cheef",3,3.846],["Burnt Sugar",3,3.846],["Datterino Gold Ivory",3,3.846],["Dieter's Legacy",3,3.846],["Ruby Orr",3,3.846]],[["Peg O' My Heart",9,12.0],["Big Cheef",8,10.667],["Bee's Knees",5,6.667],["Ongweh Ias",5,6.667],["Burnt Sugar",4,5.333],["Datterino Gold Ivory",4,5.333],["Dieter's Legacy",4,5.333],["Dolly Parton",4,5.333],["Lime in the Coconut",4,5.333],["Midnight Sun",4,5.333],["New Cheef",4,5.333]],[["Bee's Knees",4,6.154],["Dolly Parton",4,6.154],["Sofia's Sweet Caramel",4,6.154],["Uluru Ochre",4,6.154],["Adelaide Festival",3,4.615],["Big Cheef",3,4.615],["Blue Beauty",3,4.615],["J'Adore",3,4.615],["Lime in the Coconut",3,4.615],["Malapine",3,4.615],["Peg O' My Heart",3,4.615],["Wooly Kate",3,4.615]],[["Dieter's Legacy",11,11.957],["Datterino Gold Ivory",7,7.609],["Beall's Gourmet",6,6.522],["Ruby Orr",5,5.435],["SUCR x25",5,5.435],["Peg O' My Heart",4,4.348],["Cherokee Chocolate",3,3.261],["Cowboy",3,3.261],["J'Adore",3,3.261],["New Cheef",3,3.261],["Ongweh Ias",3,3.261],["Sart Roloise",3,3.261]],[["Datterino Gold Ivory",7,10.145],["Lime in the Coconut",5,7.246],["Burnt Sugar",4,5.797],["Pa's Pride",4,5.797],["Ruby Orr",4,5.797],["Big Cheef",3,4.348],["Dancing Green Fingers",3,4.348],["Dieter's Legacy",3,4.348],["Marmande",3,4.348],["Nano's Meatball",3,4.348],["Peg O' My Heart",3,4.348],["Sofia's Sweet Caramel",3,4.348],["The Chauffeur",3,4.348],["White zinger cherry",3,4.348]],[["Lime in the Coconut",25,28.736],["Ongweh Ias",7,8.046],["Dieter's Legacy",5,5.747],["Sofia's Sweet Caramel",5,5.747],["SUCR x25",5,5.747],["Turtle Purple",5,5.747],["Burnt Sugar",4,4.598],["Datterino Gold Ivory",4,4.598],["Big Cheef",3,3.448],["Hillbilly",3,3.448],["Rose De Berne",3,3.448],["Royal paste",3,3.448],["Swisher Sweet",3,3.448],["The Chauffeur",3,3.448]],[["Lime in the Coconut",15,18.072],["Datterino Gold Ivory",6,7.229],["Burnt Sugar",4,4.819],["Legs Diamond",4,4.819],["Rebel Starfighter Prime",4,4.819],["Swisher Sweet",4,4.819],["Bee's Knees",3,3.614],["Cowboy",3,3.614],["Heides Wicked Good",3,3.614],["Marmande",3,3.614],["Sofia's Sweet Caramel",3,3.614]],[["Lime in the Coconut",15,17.241],["Burnt Sugar",5,5.747],["New Cheef",4,4.598],["Peg O' My Heart",4,4.598],["Bee's Knees",3,3.448],["Datterino Gold Ivory",3,3.448],["Heides Wicked Good",3,3.448],["Hold Back The Rain",3,3.448],["Malachite Organza",3,3.448],["May's Green Pineapple",3,3.448],["Orange Atlas",3,3.448],["Piennolo Rosso",3,3.448]],[["Lime in the Coconut",13,13.402],["Burnt Sugar",8,8.247],["Edna’s Beefy Sweety",7,7.216],["Ruby Orr",6,6.186],["Amarillo de Ladrunan",5,5.155],["Beall's Gourmet",5,5.155],["Brianna",4,4.124],["Datterino Gold Ivory",4,4.124],["May's Green Pineapple",4,4.124],["Anna Margaret's Heart",3,3.093],["Edna's Beefy Sweetie",3,3.093],["New Cheef",3,3.093],["Ongweh Ias",3,3.093],["Pa's Pride",3,3.093],["Sgt. Pineapple",3,3.093],["SUCR x25",3,3.093],["Swisher Sweet",3,3.093],["Turtle Purple",3,3.093]],[["Lime in the Coconut",12,13.793],["Ghost of the Castle",6,6.897],["Swisher Sweet",6,6.897],["Dancing Green Fingers",5,5.747],["Burnt Sugar",4,4.598],["New Cheef",4,4.598],["Ongweh Ias",4,4.598],["A Marola",3,3.448],["Baron Munchausen",3,3.448],["Beall's Gourmet",3,3.448],["Bee's Knees",3,3.448],["Beenie",3,3.448],["Berg",3,3.448],["Pa’s Pride MD",3,3.448],["SUCR x25",3,3.448],["The Chauffeur",3,3.448]],[["Sofia's Sweet Caramel",5,6.173],["Swisher Sweet",5,6.173],["Burnt Sugar",4,4.938],["Cherokee Chocolate",4,4.938],["Datterino Gold Ivory",4,4.938],["Anna Margaret's Heart",3,3.704],["Beall's Gourmet",3,3.704],["Big Cheef",3,3.704],["Lime in the Coconut",3,3.704],["Pa's Pride",3,3.704],["SUCR x25",3,3.704]],[["Rosella Purple",5,7.576],["Dwarf Hawaiian Pineapple",4,6.061],["Solar Vortex",3,4.545],["Tree of Hearts",3,4.545]],[["Sofia's Sweet Caramel",5,7.143],["Lithium Sunset",4,5.714],["A Marola Cherry",3,4.286],["Burnt Sugar",3,4.286],["Cabomar",3,4.286]],[["Lithium Sunset",4,5.797],["Peg O' My Heart",4,5.797],["Dieter's Legacy",3,4.348],["Microberry",3,4.348],["Rudy",3,4.348],["Sofia's Sweet Caramel",3,4.348]],[["Lime in the Coconut",5,7.463],["Abbattista",3,4.478],["Maggie Valley Hog",3,4.478],["Peg O' My Heart",3,4.478]],[["Big Cheef",4,6.061],["Skykomish",4,6.061],["SUCR x25",4,6.061],["Swisher Sweet",4,6.061],["Amish Fisherman",3,4.545],["Anna Margaret's Heart",3,4.545],["New Cheef",3,4.545]],[["Beall's Gourmet",4,4.762],["Ongweh Ias",4,4.762],["Bee's Knees",3,3.571],["Maggie Valley Hog",3,3.571],["Misora",3,3.571],["New Cheef",3,3.571],["Swisher Sweet",3,3.571],["Uptown Funk",3,3.571]],[["Caramel Lake",4,6.25],["Goat Bag",4,6.25],["Lime in the Coconut",3,4.688],["Rudy",3,4.688],["SUCR x25",3,4.688]]]}</script>
 <script>
 const el=id=>document.getElementById(id),d=JSON.parse(el('data').textContent),w=d.weeks,last=w.at(-1);
 const fmt=s=>new Date(s+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 
 const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
 el('stamp').textContent='Updated '+fmt(d.checked);
+const specials=d.specials||[],closed=specials.filter(e=>e.reviewed);
+const eventName=e=>'Santa Wish List '+e.date.slice(0,4);
+const trendNote='Each event contributes its requests and seeker count. A person can count once in each event. Saturday through Friday counts as one week, even with two events.';
 const links=Array.from(document.querySelectorAll('nav a'));
 function locate(){
  const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=95).pop()||links[0];
@@ -217,7 +228,7 @@ function render(i,panel,title){
  const total=posts.reduce((sum,row)=>sum+row[3],0);
  const link=part('link');
  link.href=i===3?'#discussions':'#saturdays';
- link.textContent=i===3?'See discussion topics and dates':'See Seed Seeking Saturday dates';
+ link.textContent=i===3?'See discussion topics and dates':'See seed request dates';
  const a=[d.week,d.rising,d.season,d.picks[panel]][i];
 
  part('heading').textContent=title;
@@ -244,20 +255,36 @@ function render(i,panel,title){
   reviewed.length+' reviewed Saturdays · '+span(reviewed)+(d.open?' · Open week excluded':''),
   total+' comments and replies reviewed · '+posts.length+(posts.length===1?' discussion · ':' discussions · ')+span(posts)][i];
  el('metrics').hidden=i!==0;
+ if(i===2&&closed.length){
+  part('sub').textContent='Each person counts once per variety per event. The Events column shows how many threads included a request.';
+  part('context').textContent=reviewed.length+' reviewed Saturdays ('+span(reviewed)+') plus '+closed.map(eventName).join(', ')+'. Open events excluded.';
+ }
+ if(i===1&&specials.length){
+  const windowText=items=>{
+   const friday=new Date(items.at(-1)[0]+'T12:00:00Z');
+   friday.setUTCDate(friday.getUTCDate()+6);
+   return fmt(items[0][0])+' to '+fmt(friday.toISOString().slice(0,10));
+  };
+  part('context').textContent='Prior 8 weeks · '+windowText(earlier)+'\nRecent 4 weeks · '+windowText(recent);
+  const included=specials.filter(e=>e.included&&e.week>=earlier[0][0]);
+  if(included.length)part('context').textContent+='\n'+included.map(e=>eventName(e)+' · '+fmt(e.date)+(e.week>=recent[0][0]?' (recent)':' (prior)')).join(', ');
+ }
  part('why').open=false;
  const rules=part('rules');
  rules.replaceChildren(node('p',[
   'We count visible top-level requests for identifiable varieties. A variety needs at least three seekers. Each person may request several varieties, so shares can total more than 100%.',
-  'For each period, we divide requests for a variety by the sum of weekly seeker counts. A change from 2% to 5% adds 3 percentage points. We include positive gains with at least five requests across two or more recent weeks. The request count covers the recent four weeks. We calculate gains before rounding.',
+  'For each period, we divide requests for a variety by the sum of seeker counts across the included threads. A change from 2% to 5% adds 3 percentage points. We include positive gains with at least five requests across two or more recent weeks. The request count covers the recent four weeks. We calculate gains before rounding.',
   'We combine known spellings and count one request per person, variety and Saturday. A variety needs three requests. More weeks break ties. Repeat requests can move a variety up the list.',
   'We count personal recommendations and positive surprises equally. We skip conflicting reports, wish lists and likes. At least three growers must recommend a variety. More supporting threads break ties. We estimate distinct growers by display name.' ][i]));
+ if(i===1&&specials.length)rules.append(node('p',trendNote));
+ if(i===2&&closed.length)rules.replaceChildren(node('p','We combine known spellings and count one request per person, variety and event. Three requests qualify. More events break ties.'));
  if(i===3){
   if(['cherry','dwarf','micro dwarf'].includes(panel))rules.append(node('p','We filter by known variety types. Some varieties still lack a type label.'));
   rules.append(node('b','Discussions reviewed'));
   const list=node('ul','');for(const [day,topic] of posts)list.append(node('li',fmt(day)+' · '+topic));rules.append(list);
  }
  rules.append(node('p',(i===0||i===3?'We show the top ten ranks, including ties.':'We show up to ten varieties.')+' Bar lengths compare each result with the leader in this list.'));
- const tr=node('tr','');for(const h of ['Rank','Variety',...([['Seekers','Share'],['Gain (pp)','Recent requests'],['Requests','Weeks'],['Growers','Threads']][i])])tr.append(node('th',h));
+ const tr=node('tr','');for(const h of ['Rank','Variety',...([['Seekers','Share'],['Gain (pp)','Recent requests'],['Requests',closed.length?'Events':'Weeks'],['Growers','Threads']][i])])tr.append(node('th',h));
  part('head').replaceChildren(tr);part('body').replaceChildren();part('empty').hidden=a.length>0;
  let rank=0;
  a.forEach(([name,x,y],j)=>{
@@ -277,7 +304,7 @@ function card(id,title,i,panel){
  const label=leaders.length>2?leaders.length+' tied leaders':leaders.map(row=>row[0]).join(' & ');
  const summary=!rows.length?'Below reporting threshold':[
    n+' seekers'+(joint?' each':'')+' · '+fmt(last[0])+(d.open?' (open)':''), d.shares[0]?.map(v=>v.toFixed(2)+'%').join(' → ')+' of seekers',
-   n+' requests in '+m+' weeks',n+' growers'+(joint?'':' · '+m+(m===1?' thread':' threads'))
+   n+' requests in '+m+(closed.length?' events':' weeks'),n+' growers'+(joint?'':' · '+m+(m===1?' thread':' threads'))
  ][i]+(joint&&i!==0?' each':'');
  const btn=node('button','');btn.className='tile';
  btn.append(node('b',title),node('strong',label||'No qualifiers'),node('span',summary));
@@ -301,16 +328,45 @@ card('demand','Most sought',2);
 el('overall').onclick=()=>groups.seed[0].click();
 card('demand','Rising interest',1);
 card('demand','Latest Saturday',0);
-let selected=w.length-1;
+const timeline=w.map((values,i)=>({values,rows:d.archive[i]}));
+for(const e of specials){
+ timeline.push({values:[e.date,e.seekers,e.requests,e.varieties,e.first],rows:e.rows,event:e});
+ entry('dates',fmt(e.date),eventName(e),e.reviewed?'Reviewed':'Open');
+}
+timeline.sort((a,b)=>a.values[0].localeCompare(b.values[0]));
+const labelFor=t=>(t.event?'Santa · ':'')+fmt(t.values[0]);
+const isOpen=t=>t.event?!t.event.reviewed:t.values[0]>d.through;
 const week=el('week');
-for(let i=selected;i>=0;i--)week.add(new Option(fmt(w[i][0]),String(i)));
+let selected=timeline.length-1;
+for(let i=selected;i>=0;i--)week.add(new Option(labelFor(timeline[i]),String(i)));
+if(specials.length){
+ const e=specials.at(-1),box=node('article',''),grid=node('div','');
+ box.className='holiday rankings';grid.className='wishes';
+ box.append(node('small','Special seed request · '+fmt(e.date)+(e.reviewed?' · Reviewed':' · Open')),node('h2',eventName(e)),node('p',e.seekers+' seekers · '+e.requests+' wishes · '+e.varieties+' varieties'));
+ const leaders=e.rows.filter(r=>r[1]>=e.rows[Math.min(2,e.rows.length-1)][1]);
+ let rank=0;
+ leaders.forEach(([name,n],i)=>{
+  if(!i||leaders[i-1][1]!==n)rank=i+1;
+  const item=node('div','');item.append(node('strong',rank+'. '+name),node('span',n+' seekers'));grid.append(item);
+ });
+ if(!leaders.length)grid.append(node('p','No variety has reached three seekers yet.'));
+ const button=node('button','View Santa rankings ↓');
+ button.onclick=()=>{selectWeek(timeline.findIndex(t=>t.event===e));el('weekPick').scrollIntoView();week.focus({preventScroll:true})};
+ box.append(grid,node('p','Growers could wish for up to five varieties. Each variety counts once per seeker, even if the wish was granted.'),node('p',!e.reviewed?'Open wishes appear here until review.':!e.included?'Included in overall demand. Trends update when this week is reviewed.':e.week>=reviewed.at(-12)[0]?'Included in overall demand and the current trend comparison.':'Included in overall demand. This event is outside the current trend window.'),button);
+ el('holiday').append(box);
+ el('methods').append(node('p','For Santa we review top-level lists, image lists and replies for personal wishes. We omit offers, thank-yous and unnamed requests. The five-wish cap may concentrate demand compared with regular Saturdays. '+trendNote+' First appearances on regular Saturdays use the Saturday archive alone.'));
+ el('seedlist').setAttribute('aria-label','Seed demand');
+ el('activity').querySelector('p').textContent='Choose a date or bar to see its rankings. Striped bars mark Santa wish lists. Each thread has its own totals.';
+ week.setAttribute('aria-label','Seed request event');
+ el('earlier').setAttribute('aria-label','Previous event');el('later').setAttribute('aria-label','Next event');
+}
 function selectWeek(i){
  selected=i;week.value=String(i);
- el('earlier').disabled=i===0;el('later').disabled=el('latest').disabled=i===w.length-1;
+ el('earlier').disabled=i===0;el('later').disabled=el('latest').disabled=i===timeline.length-1;
  Array.from(el('chart').children).forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
- const [day,n,r,v,f]=w[i],k=Number(el('measure').value);
- const rows=d.archive[i],body=el('weeklyRows');
- el('selectedDate').textContent='Most sought · '+fmt(day)+(day>d.through?' (open)':'');
+ const [day,n,r,v,f]=timeline[i].values,k=Number(el('measure').value);
+ const rows=timeline[i].rows,body=el('weeklyRows');
+ el('selectedDate').textContent=(timeline[i].event?'Santa Wish List · '+fmt(day):'Most sought · '+fmt(day))+(isOpen(timeline[i])?' (open)':'');
  el('weeklyRule').textContent='Share is the percentage of '+n+' seekers who requested the variety. Top 10 ranks, including ties, with at least 3 seekers.';
  body.replaceChildren();el('weeklyEmpty').hidden=rows.length>0;
  let rank=0;
@@ -323,7 +379,7 @@ function selectWeek(i){
   body.append(row);
  });
  const defs=['','people requested at least one identifiable variety','requests counted once per person and variety','different varieties requested','varieties requested for the first time in this archive'];
- el('detail').replaceChildren(node('b',fmt(day)+(day>d.through?' (open)':'')+' · '+w[i][k]+' '+defs[k]),node('span',n+' seekers · '+r+' requests · '+v+' varieties · '+f+' first appearances'));
+ el('detail').replaceChildren(node('b',labelFor(timeline[i])+(isOpen(timeline[i])?' (open)':'')+' · '+timeline[i].values[k]+' '+defs[k]),node('span',n+' seekers · '+r+' requests · '+v+' varieties · '+f+' first appearances'));
 }
 function browseWeek(i){
  selectWeek(i);
@@ -333,18 +389,18 @@ function browseWeek(i){
 week.onchange=()=>browseWeek(Number(week.value));
 el('earlier').onclick=()=>browseWeek(selected-1);
 el('later').onclick=()=>browseWeek(selected+1);
-el('latest').onclick=()=>browseWeek(w.length-1);
+el('latest').onclick=()=>browseWeek(timeline.length-1);
 function chart(){
- const k=Number(el('measure').value),max=Math.max(...w.map(x=>x[k]));
+ const k=Number(el('measure').value),max=Math.max(...timeline.map(x=>x.values[k]));
  el('chart').replaceChildren();
- w.forEach(([day,n,r,v,f],i)=>{
- const b=node('button',''),s=node('span','');s.style.height=100*w[i][k]/max+'%';b.append(s);
- b.title=fmt(day)+' · '+w[i][k]+' '+el('measure').selectedOptions[0].text;b.setAttribute('aria-label',b.title);
+ timeline.forEach((item,i)=>{
+ const b=node('button',''),s=node('span','');s.style.height=100*timeline[i].values[k]/max+'%';b.append(s);
+ if(item.event)b.className='special';b.title=labelFor(item)+' · '+timeline[i].values[k]+' '+el('measure').selectedOptions[0].text;b.setAttribute('aria-label',b.title);
  b.onclick=()=>browseWeek(i);
  el('chart').append(b)
  });
  selectWeek(selected);
- el('axis').replaceChildren(node('span',fmt(w[0][0])),node('span',fmt(last[0])))
+ el('axis').replaceChildren(node('span',fmt(w[0][0])),node('span',fmt(timeline.at(-1).values[0])))
 }
 el('measure').onchange=chart;chart();
 </script></body></html>
