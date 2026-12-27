@@ -130,9 +130,9 @@ nav a[aria-current],nav a:hover{color:#9b351c;border-color:currentColor}
 @media print{#types{display:none}}
 #growFind:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:10px 15px;margin:16px 0;font-size:14px}
 #findPlant{padding:9px 12px;font:16px system-ui;border-radius:6px;border:none;width:min(100%,260px)}
-#grow li[hidden],#starFilter[hidden]{display:none}
-#starFilter{background:transparent;color:#f7d891;border-color:#f7d891;padding:7px 13px}
-#starFilter[aria-pressed=true]{background:#f7d891;color:#173f32}
+#growJump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
+#growJump button{background:transparent;color:#f7d891;border-color:#f7d891;padding:8px 13px}
+#beds li.found{outline:2px solid #f7d891;outline-offset:2px;background:#ffffff12}
 #grow li .starMark{display:inline-block;margin-left:7px;color:#f7d891;font-size:12px;font-weight:600;white-space:nowrap}
 #growFind,#beds,#keepers,#trials{scroll-margin-top:16px}
 @media print{#growFind:not([hidden]){display:none}}
@@ -309,10 +309,11 @@ button.watch::after{content:"";position:absolute;inset:-9px -4px}
 <p id="growWindow"></p>
 <p>Gains are in percentage points (pp). Requests can signal curiosity about an older variety too. Seed requests alone can earn a discovery spot. The mix updates whenever the dashboard is rebuilt with new data.</p>
 <a href="#seeds">See seed rankings</a> · <a href="#sources">View source threads</a></details>
-<div id="growTraits"></div>
 <div id="growFind">
+<form id="growJump" role="search">
 <input type="search" id="findPlant" placeholder="Find a variety" aria-label="Find a variety in the grow list">
-<button id="starFilter" type="button" aria-pressed="false" aria-controls="beds" hidden></button>
+<button type="submit" aria-controls="beds">Jump to match</button>
+</form>
 <span id="matches" role="status"></span>
 <a href="#keepers">Favorites ↓</a><a href="#trials">Discoveries ↓</a>
 
@@ -425,7 +426,6 @@ el('favCount').textContent=keep.length+' favorites';
 el('newCount').textContent=discover.length+' discoveries';
 el('keepers').textContent='Community favorites';
 el('trials').textContent='Discoveries';
-const starFilter=el('starFilter');
 const guideKey=name=>name.toLowerCase().trim().replace(/’/g,"'").replace(/\s+/g,' ');
 
 const more=el('watchBox').querySelector('.more'),box=document.querySelector('#watchBox'),list=box.querySelector('#clipList');
@@ -491,20 +491,20 @@ function addFilters(id,target){
  }
  const info=node('details','');
  info.append(node('summary','About traits'),node('p','GWR means green when ripe. Green is the main color of the ripe flesh. Cherry describes fruit size. Dwarf and micro dwarf describe the plant. A missing label can mean the variety still needs review.'));
- info.append(node('p','Choose one or more traits. Each match must have all of them. Selections carry across lists. The Top 40 and Perfect Grow List keep their original entries. Other lists rank matching varieties using the same thresholds. Archive totals, percentages and activity charts still cover the full group.'));
+ info.append(node('p','Choose one or more traits. Each match must have all of them. Filters apply to rankings only. The Perfect Grow List always shows all 100 varieties. The Top 40 keeps its original positions. Other lists rank matching varieties using the same thresholds. Archive totals, percentages and activity charts still cover the full group.'));
  const message=node('span','');message.className='traitStatus';message.setAttribute('role','status');
  wrap.append(bar,message,info);
  filterBoxes.push(()=>{for(const b of buttons){
   b.setAttribute('aria-pressed',String(b.value?activeTags.has(b.value):!activeTags.size));
   if(!b.value){b.textContent=activeTags.size?'Clear':'All';b.setAttribute('aria-label',activeTags.size?'Clear filters':'All varieties')}
  }
- message.textContent=activeTags.size?'Matching all selected traits across the dashboard.':''});
+ message.textContent=activeTags.size?'Rankings show varieties with all selected traits.':''});
 }
 const refreshCards=[];
 function refreshTraits(){
  filterBoxes.forEach(f=>f());
  refreshCards.forEach(f=>f());
- favorite();render(...currentSeed);selectWeek(selected);filterPlants();
+ favorite();render(...currentSeed);selectWeek(selected);
 }
 
 function showVideos(name,items){
@@ -563,9 +563,6 @@ function varietyCell(tag,name){
 }
 
 const stars=new Map(d.picks['Rising Stars'].map(row=>[guideKey(row[0]),row[1]]));
-const starCount=keep.concat(discover).filter(([name])=>stars.has(guideKey(name))).length;
-starFilter.hidden=!starCount;
-starFilter.textContent='★ Rising Stars ('+starCount+')';
 const svgNS=el('fruit').namespaceURI;
 for(let j=0;j<totalPicks;j++){
  const fruit=document.createElementNS(svgNS,'svg'),use=document.createElementNS(svgNS,'use');
@@ -580,7 +577,6 @@ function plant(id,name,note){
  li.dataset.variety=name;
  if(stars.has(guideKey(name))){
   const mark=node('span','★ Rising Star');mark.className='starMark';label.append(mark);
-  li.dataset.star='yes';
  }
  li.append(label,node('span',note));el(id).append(li);
 }
@@ -594,22 +590,27 @@ for(const [name,delta,n,gain,growers,score] of alphabetical(discover)){
  plant('fresh',name,notes.join(' · '));
 }
 const findPlant=el('findPlant');
-function filterPlants(){
- const normalize=s=>s.toLowerCase().replace(/[’']/g,'').trim();
- const query=normalize(findPlant.value);
- let hits=0;
- for(const li of el('beds').querySelectorAll('li')){
-  li.hidden=!matchesTraits(li.dataset.variety)||(starFilter.getAttribute('aria-pressed')==='true'&&!li.dataset.star)||!normalize(li.dataset.variety).includes(query);
-  if(!li.hidden)hits++;
- }
- el('matches').textContent=hits+' of '+totalPicks+(hits?'':' · Try clearing your filters or search');
-}
-starFilter.onclick=()=>{
- starFilter.setAttribute('aria-pressed',String(starFilter.getAttribute('aria-pressed')!=='true'));
- filterPlants();
+const growItems=Array.from(el('beds').querySelectorAll('li'));
+const normalizedName=s=>guideKey(s).replace(/'/g,'');
+let foundPlants=[],matchIndex=-1;
+findPlant.oninput=()=>{
+ const query=normalizedName(findPlant.value);
+ for(const li of foundPlants)li.classList.remove('found');
+ foundPlants=query?growItems.filter(li=>normalizedName(li.dataset.variety).includes(query)):[];
+ matchIndex=-1;
+ for(const li of foundPlants)li.classList.add('found');
+ el('matches').textContent=query?(foundPlants.length===1?'1 match':foundPlants.length+' matches'):'';
 };
-findPlant.oninput=filterPlants;
-filterPlants();
+el('growJump').onsubmit=event=>{
+ event.preventDefault();
+ if(!foundPlants.length){findPlant.focus();return}
+ matchIndex=(matchIndex+1)%foundPlants.length;
+ const li=foundPlants[matchIndex];
+ el('matches').textContent=(matchIndex+1)+' of '+foundPlants.length+' matches';
+ li.tabIndex=-1;
+ li.focus({preventScroll:true});
+ li.scrollIntoView({block:'center'});
+};
 const homeTitle=document.title;
 function showPage(){
  const target=location.hash.slice(1);
@@ -882,7 +883,7 @@ function chart(){
  selectWeek(selected);
  el('axis').replaceChildren(node('span',fmt(w[0][0])),node('span',fmt(timeline.at(-1).values[0])))
 }
-for(const [id,target] of [['favTraits','favbody'],['seedTraits','seedbody'],['weekTraits','weeklyRows'],['growTraits','beds']])addFilters(id,target);
+for(const [id,target] of [['favTraits','favbody'],['seedTraits','seedbody'],['weekTraits','weeklyRows']])addFilters(id,target);
 filterBoxes.forEach(f=>f());
 el('measure').onchange=chart;chart();showPage();
 </script></body></html>
