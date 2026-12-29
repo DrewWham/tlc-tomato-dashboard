@@ -454,21 +454,29 @@ const statsOn=statsEndpoint && location.protocol==='https:' && location.host==='
  && /^\/tlc-tomato-dashboard\/(index\.html)?$/.test(location.pathname)
  && !navigator.webdriver && !navigator.globalPrivacyControl && navigator.doNotTrack!=='1';
 const exclusionKey='tlc-tomato-dashboard:exclude';
-const exclusionRequested=new URLSearchParams(location.search).get('exclude')==='1';
+let exclusionRequested=new URLSearchParams(location.search).get('exclude')==='1';
 function excluded(){
  try{return localStorage.getItem(exclusionKey)==='1'}catch{return true}
 }
-if(exclusionRequested){
- const notice=document.createElement('div');
+function excludeHere(anchor){
+ exclusionRequested=true;
+ document.querySelectorAll('.statsNotice').forEach(n=>n.hidden=true);
+ const notice=el('exclusionStatus')||document.createElement('div');
+ notice.id='exclusionStatus';
  notice.setAttribute('role','status');
  notice.style.cssText='padding:12px;text-align:center;background:#194632;color:white';
  try{
   localStorage.setItem(exclusionKey,'1');
+  if(localStorage.getItem(exclusionKey)!=='1')throw Error();
   notice.textContent='Your visits and clicks are excluded in this browser.';
  }catch{
   notice.textContent='Tracking is off for this page only. Allow site storage to save this setting.';
  }
- document.body.prepend(notice);
+ if(anchor)anchor.after(notice);
+ else document.body.prepend(notice);
+}
+if(exclusionRequested){
+ excludeHere();
  history.replaceState(history.state,'',location.pathname+location.hash);
 }
 function countUse(action){
@@ -668,7 +676,16 @@ function setupPlanner(){
   document.querySelector('#pickStep progress').value=favorites.size;el('progress').textContent='Step 1 of 3 · '+favorites.size+' of 5 chosen';
   search.hidden=favorites.size===5;el('nextStep').disabled=favorites.size!==5;suggest();
  }
- search.oninput=suggest;
+ // A Home Screen app can have separate storage and no address bar.
+ search.oninput=()=>{
+  const exclusionLink=location.origin+'/tlc-tomato-dashboard/?exclude=1';
+  if(search.value.trim()===exclusionLink){
+   search.value='';
+   excludeHere(search);
+   search.blur();
+  }
+  suggest();
+ };
  search.onkeydown=e=>{
   if(e.key==='Enter'){e.preventDefault();el('suggestions').querySelector('button')?.click()}
  };
