@@ -1,8 +1,14 @@
-const photo = document.querySelector('figure button');
-if (photo) {
-  const dialog = document.querySelector('dialog');
-  dialog.append(photo.querySelector('img').cloneNode());
-  photo.onclick = () => dialog.showModal();
+const dialog = document.querySelector('dialog');
+if (dialog) {
+  const enlarged = dialog.querySelector('img');
+  for (const photo of document.querySelectorAll('figure button')) {
+    photo.onclick = () => {
+      const img = photo.querySelector('img');
+      enlarged.alt = img.alt;
+      enlarged.src = img.src;
+      dialog.showModal();
+    };
+  }
   dialog.onclick = () => dialog.close();
 }
 const copy = document.querySelector('#copy');

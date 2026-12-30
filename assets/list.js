@@ -1,6 +1,8 @@
 window.tlcProfiles = (() => {
   const {paths, illustrated} = window.varietyIndex;
   const slug = name => paths[guideKey(name)];
+  const photos = new Set(window.varietyIndex.photographed);
+  const hasPhoto = name => photos.has(slug(name));
   function icon(name) {
     const img = document.createElement('img');
     img.className = 'cultivarIcon';
@@ -18,5 +20,5 @@ window.tlcProfiles = (() => {
     a.append(icon(name),label);
     return a;
   }
-  return {link,icon,names:window.varietyIndex.names};
+  return {link,icon,hasPhoto,names:window.varietyIndex.names};
 })();

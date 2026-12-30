@@ -18,3 +18,6 @@ footer p{font:inherit;margin:10px 0 0}
 @media(max-width:380px){header,main{padding-inline:12px}header a:first-child{font-size:18px}header{font-size:12px}}
 @media(max-width:320px){header a:first-child{width:100%;padding-top:10px}}
 dialog img{width:auto;max-width:92vw}
+details{margin:-6px 0 20px;border-block:1px solid #d7dece}
+summary{cursor:pointer;font-weight:600;padding:12px 0}
+summary:hover{text-decoration:underline}

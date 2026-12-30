@@ -9,3 +9,7 @@ a.cultivarLink strong{font:inherit;min-width:0}
 #videoResults a span{margin-left:auto}
 #videoResults a:hover{background:#e7efe1}
 @media(max-width:370px){.cultivarLink .cultivarIcon{width:26px;height:26px}.cultivarLink~.traitLabel,.cultivarLink~.shift{padding-left:34px}}
+
+#watchBox .photoFilter{display:flex;gap:7px;align-items:center;cursor:pointer;font:600 14px system-ui;min-height:36px}
+.photoFilter input{width:17px;height:17px;margin:0;accent-color:#20503d}
+#videoResults a span{flex:0 0 auto;max-width:40%;text-align:right}
