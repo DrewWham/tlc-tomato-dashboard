@@ -1,0 +1,11 @@
+.cultivarIcon{display:inline-block;width:36px;height:36px;border-radius:50%;vertical-align:middle;flex:none;mix-blend-mode:multiply}
+button .cultivarIcon,.leaderName .cultivarIcon{width:24px;height:24px;margin-right:6px}
+a.cultivarLink{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+a.cultivarLink strong{font:inherit;min-width:0}
+.cultivarLink:hover strong,.cultivarLink:focus strong{text-decoration:underline;text-underline-offset:3px}
+.cultivarLink~.traitLabel,.cultivarLink~.shift{padding-left:44px}
+.vidtip:has(+ table .cultivarLink){display:block}
+#videoResults a{border-bottom:1px solid #d9ddcf;padding:9px 2px;font:600 16px/1.3 system-ui}
+#videoResults a span{margin-left:auto}
+#videoResults a:hover{background:#e7efe1}
+@media(max-width:370px){.cultivarLink .cultivarIcon{width:26px;height:26px}.cultivarLink~.traitLabel,.cultivarLink~.shift{padding-left:34px}}

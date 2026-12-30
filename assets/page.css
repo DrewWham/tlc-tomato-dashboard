@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:0;background:#faf8f0;color:#193e32;font:15px/1.45 system-ui;font-variant-numeric:tabular-nums}
+header,main{max-width:620px;margin:auto;padding:0 19px}header{height:55px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c5cfbf;font-size:13px;font-weight:600}
+header a:first-child{font:bold 21px Georgia;letter-spacing:-.7px}em{color:#a53d23}a{color:inherit;text-decoration:none}h1,h2{font:normal 38px/1.12 Georgia;letter-spacing:-1.3px;margin:18px 0 14px}p{font-size:14px;color:#4c6357;margin:0 0 18px}main{padding-bottom:38px}figure,button{padding:0;margin:0;border:0;background:none}figure button{display:block;cursor:zoom-in;width:100%}img{width:100%;display:block}figure img{border-radius:10px;max-height:490px;object-fit:contain}figcaption{font-size:12px;color:#4c6357;text-align:center;margin:7px 0 21px}
+h2,.play{display:flex;justify-content:space-between;align-items:center;gap:8px}h2{font-size:24px;letter-spacing:-.6px;margin:0;padding-bottom:12px;border-bottom:2px solid #28513e}h2 span{font:600 13px system-ui;letter-spacing:0}
+article{border-bottom:1px solid #d7dece;padding:14px 0}.play b{background:#20503d;color:white;border-radius:30px;padding:8px 13px;font-size:13px;white-space:nowrap}.play strong{display:block;font-size:17px;margin:2px 0}small{font-size:13px;color:#506457}.score{display:block;color:#9b3d23;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:600;margin-top:4px}
+dialog{padding:0;border:0;cursor:zoom-out;background:none}dialog img{max-height:90dvh;object-fit:contain}dialog::backdrop{background:#102019db}dialog button{position:absolute;right:10px;top:10px;background:white;border-radius:50%;height:40px;width:40px;font-size:24px;cursor:pointer}
+.empty{display:flex;align-items:center;gap:12px;border-radius:10px;padding:14px;background:#edf1e8}
+.empty img{width:45px}
+header button{color:#235740;font:inherit;cursor:pointer;padding:12px 0}
+header button:hover,a:hover{text-decoration:underline}
+.play:hover{background:#eeefdf}
+h1{overflow-wrap:anywhere}
+h1+p{margin-bottom:14px}
+h2+p,footer{padding-top:16px}
+footer{font-size:13px;color:#506457}
+footer a{text-decoration:underline}
+dialog img{width:auto;max-width:92vw}
