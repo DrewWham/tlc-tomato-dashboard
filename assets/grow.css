@@ -141,3 +141,15 @@ main table th.glCell{font-size:10px;text-transform:uppercase;letter-spacing:.1em
  main .rankings tr{grid-template-columns:33px minmax(0,1fr) 23% 56px}
  main .rankings tr>td .compactMetric{grid-column:2/-1;grid-row:4;margin:1px 3px}
 }
+
+#grow [hidden]{display:none!important}
+#glImport,#glReview button{display:block;width:100%;min-height:44px;padding:6px;font:700 14px system-ui;color:#174735;background:none;border:none;text-decoration:underline}
+#glImport{font-size:13px;min-height:34px}
+#glExport[hidden]+#glImport,#glReview #glMerge{background:#174735;color:white;text-decoration:none;min-height:44px;border-radius:24px}
+#glReview{margin:auto;width:min(420px,92vw);max-height:85vh;overflow:auto;border:0;border-radius:16px;background:#faf8ef;color:#153e32;padding:20px;font:15px/1.45 system-ui}
+#glReview::backdrop{background:#102e26a8}
+#glReview h3{margin:0;font:700 26px Georgia,serif}
+#glReview summary{cursor:pointer;font-weight:650}
+#glReview ul{overflow-wrap:anywhere;padding-left:20px;max-height:22vh;overflow:auto}
+#glReview #glReplace{color:#a3321e}
+#glMessage,#glResult{font-weight:650}

@@ -138,6 +138,126 @@ window.Grow = (() => {
     setTimeout(()=>URL.revokeObjectURL(a.href),60000);
     notify('Grow list CSV download');
   }
+  // Parse the quoted UTF-8 CSV produced by exportList, including multiline notes.
+  function importRows(text) {
+    const rows = [];
+    let row = [], field = '', quoted = false, closed = false;
+    const invalid = Error('Check the CSV format or try a fresh download from The Tomato Index.');
+    if (text.includes('\0') || text.includes('\uFFFD')) throw invalid;
+    text = text.replace(/^\uFEFF/,'')+'\n';
+    for (let i=0; i<text.length; i++) {
+      const c = text[i];
+      if (quoted) {
+        if (c!=='"') field+=c;
+        else if (text[i+1]==='"') { field+='"'; i++; }
+        else { quoted=false; closed=true; }
+      } else if (c===',' || c==='\r' || c==='\n') {
+        row.push(field.trim());
+        field=''; closed=false;
+        if (row.length>512 || rows.length>20000) throw invalid;
+        if (c!==',') {
+          if (row.some(Boolean)) rows.push(row);
+          row=[];
+          if (c==='\r' && text[i+1]==='\n') i++;
+        }
+      } else if (closed || (c==='"' && field)) throw invalid;
+      else if (c==='"') quoted=true;
+      else field+=c;
+    }
+    if (quoted) throw invalid;
+    const headers = (rows.shift()||[]).map(guideKey);
+    const nameCol = headers.indexOf('variety'), urlCol = headers.indexOf('variety page');
+    if (nameCol<0 || headers.lastIndexOf('variety')!==nameCol || headers.lastIndexOf('variety page')!==urlCol)
+      throw Error('Choose a Grow List CSV with a single “Variety” column.');
+    const matches = new Set(), skipped = [];
+    let duplicates = 0;
+    for (const [i,fields] of rows.entries()) {
+      const name = fields[nameCol] || '';
+      const path = /^https:\/\/drewwham\.github\.io\/tlc-tomato-dashboard\/variety\/([a-z0-9-]+)\/?(?:[?#].*)?$/.exec(fields[urlCol]||'')?.[1];
+      const linked = aliases.get(path) || path;
+      const named = slug(name) || aliases.get(guideKey(name).replace(/[.']/g,'').replace(/ +/g,'-'));
+      const id = catalog.has(linked) ? linked : named;
+      if (!catalog.has(id) || (catalog.has(named) && named!==id) || fields.length>headers.length) {
+        skipped.push((name.slice(0,120)||'Entry '+(i+1)) + (named && named!==id?' (name and link disagree)':''));
+      } else if (matches.has(id)) duplicates++;
+      else matches.add(id);
+    }
+    return {matches,skipped,duplicates};
+  }
+
+  function setupImport(clearFilter) {
+    const fileInput=byId('glFile'), dialog=byId('glReview'), message=byId('glMessage');
+    const merge=byId('glMerge'), replace=byId('glReplace'), details=byId('glSkipped');
+    const result=byId('glResult');
+    let pending, snapshot;
+    function fail(reason) {
+      message.textContent=reason;
+      merge.hidden=replace.hidden=true;
+    }
+    function review(prefix='') {
+      read(); sync();
+      if (temporary) return fail('This browser cannot save changes. Your current list is unchanged.');
+      snapshot=JSON.stringify([...items]);
+      const {matches,duplicates,skipped}=pending;
+      const added=[...matches].filter(id=>!items.has(id)).length;
+      merge.hidden=!added;
+      merge.textContent=items.size?'Add '+added+' to my list':'Import '+added+(added===1?' variety':' varieties');
+      replace.hidden=!items.size || !matches.size || skipped.length>0 || added+items.size===matches.size;
+      message.textContent=prefix+(matches.size?added+' new · '+(matches.size-added)+' already on your list.':'No varieties matched.')+
+        (duplicates?' Duplicate rows ignored: '+duplicates+'.':'')+
+        (skipped.length && items.size?' You can only replace a list when every row matches.':'');
+    }
+    function commit(replacing) {
+      read();
+      if (temporary || JSON.stringify([...items])!==snapshot)
+        return review('Your list changed. Review the new totals. ');
+      const next=new Map(replacing?[]:items);
+      for (const id of pending.matches) next.set(id,catalog.get(id));
+      try { localStorage.setItem(key,JSON.stringify([...next])); }
+      catch { return fail('Could not save this import. Your current list is unchanged.'); }
+      const added=next.size-items.size;
+      items=next;
+      clearFilter(); sync();
+      result.textContent=replacing?'Replaced your Grow List.':'Added '+added+(added===1?' variety.':' varieties.');
+      result.hidden=false;
+      dialog.close();
+    }
+    fileInput.accept='.csv,text/csv';
+    byId('glImport').onclick=()=>fileInput.click();
+    byId('glCancel').onclick=()=>dialog.close();
+    dialog.onclose=()=>{
+      if (dialog.open) return;
+      pending=null;
+      details.querySelector('ul').replaceChildren();
+    };
+    merge.onclick=()=>commit(false);
+    replace.onclick=()=>{
+      read();
+      if (temporary || JSON.stringify([...items])!==snapshot)
+        return review('Your list changed. Review the new totals. ');
+      if (confirm('Replace your current list of '+items.size+' with the '+pending.matches.size+' in this file? Varieties missing from the file will be removed.')) commit(true);
+    };
+    fileInput.onchange=async()=>{
+      const file=fileInput.files[0];
+      fileInput.value='';
+      if (!file) return;
+      result.hidden=true;
+      details.open=false;
+      details.hidden=true;
+      if (file.size>5*1024*1024) fail('Choose a Grow List CSV smaller than 5 MB.');
+      else {
+        try {
+          pending=importRows(await file.text());
+          const {skipped}=pending;
+          details.hidden=!skipped.length;
+          details.querySelector('summary').textContent='Skipped rows ('+skipped.length+')';
+          details.querySelector('ul').replaceChildren(...skipped.map(name=>make('li',name)));
+          review();
+        } catch (error) { fail(error.name==='Error'?error.message:'Unable to read this file. Choose a Grow List CSV.'); }
+      }
+      dialog.showModal();
+    };
+  }
   const sorted = () => [...items].sort((a,b)=>a[1].localeCompare(b[1],'en'));
   const traits = id => catalog.has(id) ? tagsFor(catalog.get(id)) : [];
   // Use the same ordered groups as the CSV, independent of ranking filters.
@@ -149,6 +269,7 @@ window.Grow = (() => {
     notify = track;
     for (const [name] of window.varietyIndex.names) catalog.set(slug(name),name);
     let filter = null;
+    setupImport(()=>{filter=null;});
     const metrics = byId('glMetrics'), rows = byId('glRows');
     function option(value,title) {
       const button = make('button');
@@ -228,7 +349,8 @@ window.Grow = (() => {
       const all = sorted();
       for (const update of groups) update(all);
       byId('glTotal').textContent = total+(total===1?' variety':' varieties')+' selected';
-      byId('glExport').disabled = !total;
+      byId('glResult').hidden = true;
+      byId('glExport').hidden = byId('glExport').disabled = !total;
       if (temporary) byId('glBackup').textContent = 'Temporary list · Download before leaving';
       byId('glSummary').hidden = !total;
       byId('glClear').hidden = !filter;
