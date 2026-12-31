@@ -120,11 +120,11 @@ window.Grow = (() => {
     clearTimeout(timer);
     timer = setTimeout(() => toast.hidden=true,7000);
   }
-  function exportList(columns) {
+  function exportList(columns,valuesByLabel) {
     const fields = [['Variety',...columns.map(([header])=>header),'Variety page']];
     for (const [id,name] of sorted()) {
       const labels = traits(id);
-      const values = columns.map(([,allowed])=>labels.filter(t=>allowed.includes(t)).map(pretty).join(', '));
+      const values = columns.map(([,allowed])=>labels.filter(t=>allowed.includes(t)).map(t=>valuesByLabel[t]??t).join(', '));
       fields.push([name,...values,catalog.has(id)?'https://drewwham.github.io/tlc-tomato-dashboard/variety/'+id+'/':'']);
     }
     const quote = s => '"'+s.replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';
@@ -141,7 +141,7 @@ window.Grow = (() => {
   const sorted = () => [...items].sort((a,b)=>a[1].localeCompare(b[1],'en'));
   const traits = id => catalog.has(id) ? tagsFor(catalog.get(id)) : [];
   const pretty = t => t==='GWR'?'Green when ripe':t;
-  function dashboard(track,filterableTraits,columns) {
+  function dashboard(track,filterableTraits,columns,valuesByLabel) {
     notify = track;
     for (const [name] of window.varietyIndex.names) catalog.set(slug(name),name);
     let filter = '';
@@ -159,7 +159,7 @@ window.Grow = (() => {
       metrics.append(b);
     }
     byId('glClear').onclick = () => { filter=''; refresh(); metrics.firstChild.focus(); };
-    byId('glExport').onclick = () => exportList(columns);
+    byId('glExport').onclick = () => exportList(columns,valuesByLabel);
     byId('glSearch').onclick = () => byId('videoLaunch').click();
     refresh = () => {
       if (byId('grow').hidden) return;
@@ -184,7 +184,7 @@ window.Grow = (() => {
         const row = make('div','','glRow');
         const title = make('div');
         title.append(catalog.has(id)?window.tlcProfiles.link(name):make('b',name+' (archived)'));
-        if (traits(id).length) title.append(make('small',traits(id).map(pretty).join(' · '),'traitLabel'));
+        if (catalog.has(id)) labelTraits(title,catalog.get(id));
         row.append(title,control(name,id));
         rows.append(row);
       }

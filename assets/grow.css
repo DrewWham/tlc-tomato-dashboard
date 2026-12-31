@@ -105,3 +105,25 @@ main table th.glCell{font-size:10px;text-transform:uppercase;letter-spacing:.1em
 #watchBox.searching .glSearchHead{display:flex;align-items:center;justify-content:space-between;padding:4px 0;border-bottom:1px solid #859989;font:700 10px/1.15 system-ui;text-transform:uppercase;color:#486052;letter-spacing:.1em}
 .glSearchHead b{width:54px;text-align:center}
 #watchBox .glToast{position:sticky;bottom:8px}
+
+#videoResults .searchTitle{flex:1;padding-bottom:5px}
+#videoResults .searchTitle a{padding-bottom:3px}
+.traitLabel{white-space:normal;overflow-wrap:anywhere;text-wrap:pretty}
+@media(max-width:760px){
+ main table .cultivarLink~.traitLabel{padding-left:0;margin-top:5px}
+}
+/* Keep facts below the name without squeezing them between numeric columns. */
+@media screen and (max-width:760px){
+ main .rankings :is(table,thead,tbody){display:block;width:100%}
+ main .rankings tr{display:grid;grid-template-columns:35px minmax(0,1fr) 17% 16% 56px;align-items:center;border-bottom:1px solid #d8ddcf;padding:5px 0}
+ main .rankings tr>:is(td,th){border:0;overflow-wrap:anywhere}
+ main .rankings tr>td:nth-child(2){display:contents}
+ main .rankings tr>td .cultivarLink{grid-column:2;grid-row:1;min-width:0;padding:0 3px}
+ main .rankings tr>td .shift{grid-column:2/-1;grid-row:2;padding-left:3px}
+ main .rankings tr>td .traitLabel{grid-column:2/-1;grid-row:3;margin:1px 3px 4px;line-height:1.45;text-align:left}
+ main .rankings tr>td i{grid-column:2;grid-row:5;margin:2px 3px}
+}
+@media screen and (max-width:380px){
+ main .rankings tr{grid-template-columns:33px minmax(0,1fr) 23% 56px}
+ main .rankings tr>td .compactMetric{grid-column:2/-1;grid-row:4;margin:1px 3px}
+}
