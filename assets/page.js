@@ -38,6 +38,7 @@ if (location.href.split(/[?#]/)[0].replace(/index\.html$/, '') === canonical) {
         cache:'no-store',keepalive:true}).catch(()=>{});
     } catch {}
   }
+  window.trackGrow = track;
   track();
   document.querySelectorAll('article a').forEach(a => {
     const params = new URL(a.href).searchParams;
