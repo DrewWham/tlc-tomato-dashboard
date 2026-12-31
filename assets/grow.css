@@ -62,11 +62,25 @@ main.guidePage{padding-top:0}
 @media(max-width:360px){.splitHead{gap:6px}.splitHead .glBackup{padding:8px;font-size:12px}#glExport{font-size:12px;gap:3px}}
 #glExport{width:100%;background:#b43722;color:white;font-weight:700;border:none;min-height:44px}
 #glExport:disabled{background:#e1d6c5;color:#655943;cursor:default}
-#glMetrics{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
-#glMetrics button{display:flex;justify-content:space-between;align-items:center;gap:4px;background:none;border:0;border-radius:0;border-bottom:1px solid #d4dacd;font-size:13px;text-align:left;padding:5px 0;min-height:44px}
-#glMetrics button[aria-pressed=true]{background:#174735;color:white;border-radius:6px;padding-inline:5px}
-#glMetrics b{font:22px Georgia,serif}
 .glCheck input:focus-visible,.glBar :focus-visible,.glMenu :focus-visible,#grow :focus-visible{outline:3px solid #b65021;outline-offset:3px}
+#grow #glSummary{margin:16px 0 19px}
+.glMix{margin:0 0 14px}
+.glMixHead{display:flex;align-items:center;gap:4px;margin-bottom:5px}
+#grow .glMixHead h3{font:normal 22px/1.1 Georgia,serif;letter-spacing:-.04em;margin:0 auto 0 0}
+#glMetrics .glMixHead :is(span,button){font:500 12px system-ui;color:#506859}
+#glMetrics button{padding:0;border:0;background:transparent;color:#193e32;border-radius:6px}
+#glMetrics .glMixHead button{min-height:34px;padding:0 3px}
+#glMetrics button:enabled:hover{background:#e7efe1}
+#glMetrics button[aria-pressed=true]{background:#174735;color:white}
+.glSegments{display:flex;gap:2px;height:10px;overflow:hidden;border-radius:6px;margin-bottom:6px}
+.glKeys{display:flex;flex-wrap:wrap;row-gap:6px}
+#glMetrics .glKeys button{flex:1 0 64px;min-width:0;min-height:46px;padding:3px 1px;display:flex;flex-direction:column;align-items:center;font:500 12px/1.16 system-ui;text-align:center}
+#glMetrics .glKeys button+button{border-left:1px solid #dcdcd0}
+.glKeys span{max-width:5em;text-wrap:balance}
+.glKeys b{display:flex;align-items:center;justify-content:center;gap:5px;font:bold 19px/1.1 Georgia;margin-bottom:3px}
+.glKeys b:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #fff8}
+#glMetrics [hidden]{display:none!important}
+@media(max-width:360px){#grow .glMixHead h3{font-size:19px}#glMetrics .glKeys button{flex-basis:58px;font-size:11px}}
 main table .glCell{width:56px;text-align:center;padding:3px 1px;line-height:1.12}
 main table th.glCell{font-size:10px;text-transform:uppercase;letter-spacing:.1em}
 @media(max-width:760px){

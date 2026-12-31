@@ -140,47 +140,104 @@ window.Grow = (() => {
   }
   const sorted = () => [...items].sort((a,b)=>a[1].localeCompare(b[1],'en'));
   const traits = id => catalog.has(id) ? tagsFor(catalog.get(id)) : [];
-  const pretty = t => t==='GWR'?'Green when ripe':t;
-  function dashboard(track,filterableTraits,columns,valuesByLabel) {
+  // Use the same ordered groups as the CSV, independent of ranking filters.
+  const summaries = [
+    ['Plant stature',['#18523e','#588554','#93ad5a','#d9a53e']],
+    ['Fruit size',['#e5be44','#dfa12d','#d68d36','#e77b46','#c5482d','#8e3030','#562a39']]
+  ];
+  function dashboard(track,columns,valuesByLabel) {
     notify = track;
     for (const [name] of window.varietyIndex.names) catalog.set(slug(name),name);
-    let filter = '';
+    let filter = null;
     const metrics = byId('glMetrics'), rows = byId('glRows');
-    const matches = (id,t) => traits(id).includes(t);
-    for (const t of filterableTraits) {
-      const b = make('button',pretty(t));
-      b.value = t;
-      b.append(make('b'));
-      b.onclick = () => {
-        filter = filter===t ? '' : t;
+    function option(value,title) {
+      const button = make('button');
+      button.value = value;
+      button.type = 'button';
+      const bucket = {button,title,ids:new Set()};
+      button.onclick = () => {
+        filter = filter===bucket ? null : bucket;
         if (filter) notify('Grow list trait filter');
         refresh();
       };
-      metrics.append(b);
+      return bucket;
     }
-    byId('glClear').onclick = () => { filter=''; refresh(); metrics.firstChild.focus(); };
+    const groups = summaries.map(([group,colors])=>{
+      const labels = new Map(columns).get(group);
+      const section = make('div','','glMix');
+      section.setAttribute('role','group');
+      section.setAttribute('aria-label',group);
+      const head = make('div','','glMixHead');
+      const coverage = make('span');
+      const unknown = option('Unknown '+group.toLowerCase(),'Unknown '+group.toLowerCase());
+      head.append(make('h3',group),coverage,unknown.button);
+      const bar = make('div','','glSegments'), key = make('div','','glKeys');
+      bar.setAttribute('aria-hidden','true');
+      section.append(head,bar,key);
+      metrics.append(section);
+      const buckets = labels.map((label,i)=>{
+        const title = label==='Standard stature' ? 'Standard' : label;
+        const bucket = option(label,title);
+        const segment = make('span');
+        segment.style.backgroundColor = colors[i];
+        bar.append(segment);
+        bucket.segment = segment;
+        bucket.button.style.setProperty('--swatch',colors[i]);
+        bucket.count = make('b');
+        bucket.button.append(bucket.count,make('span',title));
+        key.append(bucket.button);
+        return bucket;
+      });
+      function update(all) {
+        for (const b of [...buckets,unknown]) b.ids.clear();
+        for (const [id] of all) {
+          const tags = traits(id);
+          const matches = buckets.filter(b=>tags.includes(b.button.value));
+          (matches.length===1 ? matches[0] : unknown).ids.add(id);
+        }
+        const known = all.length-unknown.ids.size;
+        coverage.textContent = known+' known · ';
+        unknown.button.textContent = unknown.ids.size+' unknown';
+        unknown.button.disabled = !unknown.ids.size;
+        unknown.button.setAttribute('aria-label',unknown.ids.size+' unknown '+group.toLowerCase());
+        bar.hidden = key.hidden = !known;
+        for (const b of [...buckets,unknown]) {
+          const n = b.ids.size;
+          if (filter===b && !n) filter=null;
+          b.button.setAttribute('aria-pressed',String(filter===b));
+          if (b===unknown) continue;
+          b.button.hidden = b.segment.hidden = !n;
+          b.count.textContent = n;
+          b.button.setAttribute('aria-label',b.title+', '+n);
+          b.segment.style.flex = String(n);
+        }
+      }
+      return update;
+    });
+    byId('glClear').onclick = () => {
+      const previous = filter;
+      filter=null;
+      refresh();
+      previous?.button.focus();
+    };
     byId('glExport').onclick = () => exportList(columns,valuesByLabel);
     byId('glSearch').onclick = () => byId('videoLaunch').click();
     refresh = () => {
       if (byId('grow').hidden) return;
       const total = items.size;
-      if (!total) filter='';
+      const all = sorted();
+      for (const update of groups) update(all);
       byId('glTotal').textContent = total+(total===1?' variety':' varieties')+' selected';
       byId('glExport').disabled = !total;
       if (temporary) byId('glBackup').textContent = 'Temporary list · Download before leaving';
       byId('glSummary').hidden = !total;
       byId('glClear').hidden = !filter;
-      byId('glTitle').textContent = !total?'Pick your first tomato':pretty(filter)||'Your varieties';
-      const all = sorted();
-      for (const b of metrics.children) {
-        b.lastChild.textContent = all.filter(([id])=>matches(id,b.value)).length;
-        b.setAttribute('aria-pressed',String(filter===b.value));
-      }
+      byId('glTitle').textContent = !total?'Pick your first tomato':filter?.title||'Your varieties';
       const focused = rows.contains(document.activeElement);
       const pos = focused ? [...rows.children].indexOf(document.activeElement.closest('.glRow')) : -1;
       rows.replaceChildren();
       for (const [id,name] of all) {
-        if (filter && !matches(id,filter)) continue;
+        if (filter && !filter.ids.has(id)) continue;
         const row = make('div','','glRow');
         const title = make('div');
         title.append(catalog.has(id)?window.tlcProfiles.link(name):make('b',name+' (archived)'));
