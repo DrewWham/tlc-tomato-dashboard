@@ -167,7 +167,7 @@ window.Grow = (() => {
       if (!total) filter='';
       byId('glTotal').textContent = total+(total===1?' variety':' varieties')+' selected';
       byId('glExport').disabled = !total;
-      byId('glBackup').textContent = temporary?'Temporary list · Download before leaving':'Saved only in this browser';
+      if (temporary) byId('glBackup').textContent = 'Temporary list · Download before leaving';
       byId('glSummary').hidden = !total;
       byId('glClear').hidden = !filter;
       byId('glTitle').textContent = !total?'Pick your first tomato':pretty(filter)||'Your varieties';

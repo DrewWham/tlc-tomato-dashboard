@@ -48,9 +48,18 @@ main.guidePage{padding-top:0}
 #grow .row{margin:0 0 6px}
 #grow .row h3{margin:0}
 #grow .row button{padding:4px 0;background:none;color:#9f381e;font-size:14px;font-weight:650;border:0;min-height:44px}
-#glTotal{font-size:18px;color:#174735;margin:9px 0 14px}
-.glBackup{padding:16px;background:#f9ead1;color:#5b4021;border-radius:14px}
-.glBackup p,#glSummary p{font-size:13px;color:inherit;margin:6px 0 12px}
+.glBackup{background:#f9ead1;color:#5b4021}
+#glTotal{color:#174735}
+.splitHead{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
+#grow .splitHead h2{font:bold clamp(28px,9.8vw,42px)/1.04 Georgia,serif;letter-spacing:-.055em}
+#grow .splitHead h2 em{color:#ac3f26;font-style:italic}
+#grow .splitHead>div:first-child{container-type:inline-size}
+@supports(font-size:1cqi){#grow .splitHead h2{font-size:min(22cqi,46px)}}
+#glTotal{font-size:clamp(13px,3.7vw,16px);margin:10px 0 0}
+.splitHead .glBackup{padding:11px;border-radius:12px;font:13px/1.32 system-ui}
+.splitHead .glBackup p{margin:3px 0 9px;font:inherit}
+#glExport{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;padding:6px 3px}
+@media(max-width:360px){.splitHead{gap:6px}.splitHead .glBackup{padding:8px;font-size:12px}#glExport{font-size:12px;gap:3px}}
 #glExport{width:100%;background:#b43722;color:white;font-weight:700;border:none;min-height:44px}
 #glExport:disabled{background:#e1d6c5;color:#655943;cursor:default}
 #glMetrics{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}

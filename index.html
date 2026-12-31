@@ -289,17 +289,16 @@ button.watch::after{content:"";position:absolute;inset:-9px -4px}
 <a class="returnHome" href="#tabs">← Browse varieties</a>
 <div class="glLayout">
 <div>
-<h2 id="guideTitle" tabindex="-1">My 2027 Grow List</h2>
-<p id="glTotal" aria-live="polite"></p>
+<div class="splitHead"><div><h2 id="guideTitle" tabindex="-1">My <em>2027</em><br>Grow List</h2>
+<p id="glTotal" aria-live="polite"></p></div>
 <div class="glBackup">
-<b id="glBackup">Saved only in this browser</b>
-<p>Your list stays on this device in this browser. Clearing browser data can erase it. Facebook’s browser may have a separate list. Download a copy as you go.</p>
-<button id="glExport">Download Grow List (CSV)</button>
+<b id="glBackup">Saved only in this browser on this device.</b>
+<p>Clearing browser data can erase your list.</p>
+<button id="glExport"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download CSV</button></div>
 </div>
 <div id="glSummary">
 <h3>What’s in your list</h3>
 <div id="glMetrics"></div>
-<p>Tap a trait to filter. A variety can count in several groups. Missing labels mean we don’t know yet. Downloads include your whole list.</p>
 </div>
 </div>
 <div><div class="row"><h3 id="glTitle"></h3><button id="glClear" hidden>Show all</button><button id="glSearch">+ Add varieties</button></div>
