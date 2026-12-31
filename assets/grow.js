@@ -38,7 +38,7 @@ window.Grow = (() => {
     warning.hidden = !temporary;
     refresh();
   }
-  function toggle(id,name,add,undo=false) {
+  function toggle(id,name,add) {
     read(); // Merge recent changes from other tabs before writing.
     const first = add && !items.size;
     if (add) items.set(id,name);
@@ -48,8 +48,9 @@ window.Grow = (() => {
       catch { temporary = true; }
     }
     sync();
-    if (first && !undo && !temporary) notify('Grow list started');
-    if (!undo) feedback(id,name,add,first);
+    if (first && !temporary) notify('Grow list started');
+    toast.hidden = true;
+    if (add) feedback(name,first);
   }
   function control(name,id=slug(name),wide=false) {
     const label = make('label','','glCheck'+(wide?' glWide':''));
@@ -96,13 +97,25 @@ window.Grow = (() => {
   toast.hidden = true;
   toast.setAttribute('role','status');
   let timer;
-  function feedback(id,name,add,first) {
+  window.addEventListener('pagehide',()=>toast.hidden=true);
+  window.addEventListener('hashchange',()=>toast.hidden=true);
+  function feedback(name,first) {
     const modal = document.querySelector('#watchBox[open]');
     (modal || document.body).append(toast);
-    const undo = make('button','Undo');
-    undo.onclick = () => { toast.hidden=true; toggle(id,name,!add,true); };
-    toast.replaceChildren(make('span',name+(add?' added':' removed')+
-      (temporary?' · Changes may be lost when you leave this page.':first?' · Saved only in this browser. Download a copy from My Grow List.':'')),undo);
+    const message = make('span',name+' added to your grow list.'+
+      (temporary?' Changes may be lost when you leave this page.':first?' Saved only in this browser.':''));
+    const link = make('a','Go to my grow list');
+    link.href = home+'#grow';
+    link.onclick = () => {
+      toast.hidden = true;
+      modal?.close();
+      if (!profile && location.hash==='#grow') {
+        if (!byId('glClear').hidden) byId('glClear').click();
+        byId('guideTitle').focus({preventScroll:true});
+      }
+    };
+    toast.replaceChildren(message);
+    if (!profile || !temporary) toast.append(link);
     toast.hidden = false;
     clearTimeout(timer);
     timer = setTimeout(() => toast.hidden=true,7000);
@@ -128,14 +141,13 @@ window.Grow = (() => {
   const sorted = () => [...items].sort((a,b)=>a[1].localeCompare(b[1],'en'));
   const traits = id => catalog.has(id) ? tagsFor(catalog.get(id)) : [];
   const pretty = t => t==='GWR'?'Green when ripe':t;
-  function dashboard(track,labels) {
+  function dashboard(track,filterableTraits) {
     notify = track;
     for (const [name] of window.varietyIndex.names) catalog.set(slug(name),name);
     let filter = '';
-    const unknown = 'No traits listed';
     const metrics = byId('glMetrics'), rows = byId('glRows');
-    const matches = (id,t) => t===unknown ? !traits(id).length : traits(id).includes(t);
-    for (const t of [...new Set([...labels,'Mini dwarf','Green multicolor']),unknown]) {
+    const matches = (id,t) => traits(id).includes(t);
+    for (const t of filterableTraits) {
       const b = make('button',pretty(t));
       b.value = t;
       b.append(make('b'));

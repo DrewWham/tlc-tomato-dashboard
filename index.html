@@ -317,7 +317,7 @@ button.watch::after{content:"";position:absolute;inset:-9px -4px}
 <p id="favsub" aria-live="polite"></p>
 <p id="favcontext" class="context"></p>
 <details id="favwhy"><summary>How this ranking works</summary><div id="favrules"></div><a id="favlink"></a></details>
-<div class="vidtip"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.8v8.4l6-4.2Z" fill="currentColor"/></svg> Tap a name for photos and videos. Tap Add to save it to your Grow List.</div>
+<div class="vidtip"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.8v8.4l6-4.2Z" fill="currentColor"/></svg> A play icon means videos are available. Tap a name to open its page or Add to save it to your Grow List.</div>
 <table aria-labelledby="favheading"><thead id="favhead"></thead><tbody id="favbody"></tbody></table>
 <p id="favempty" hidden>No variety reached the threshold for this list. Try All-time favorites.</p>
 <div class="tools"><a href="#tabs">↑ Change list</a><a href="#seeds">Seed requests ↓</a></div></article>
@@ -332,7 +332,7 @@ button.watch::after{content:"";position:absolute;inset:-9px -4px}
 <p id="seedsub" aria-live="polite"></p>
 <p id="seedcontext" class="context"></p>
 <details id="seedwhy"><summary>How this ranking works</summary><div id="seedrules"></div><a id="seedlink"></a></details>
-<div id="metrics" class="metrics" hidden></div><div class="vidtip"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.8v8.4l6-4.2Z" fill="currentColor"/></svg> Tap a name for photos and videos. Tap Add to save it to your Grow List.</div>
+<div id="metrics" class="metrics" hidden></div><div class="vidtip"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.8v8.4l6-4.2Z" fill="currentColor"/></svg> A play icon means videos are available. Tap a name to open its page or Add to save it to your Grow List.</div>
 <table aria-labelledby="seedheading"><thead id="seedhead"></thead><tbody id="seedbody"></tbody></table>
 <p id="seedempty" hidden>No variety qualified for this list. Try another seed ranking.</p>
 <div class="tools"><a href="#seeds">↑ Change list</a><a href="#activity">Weekly rankings ↓</a></div></article>
@@ -340,7 +340,7 @@ button.watch::after{content:"";position:absolute;inset:-9px -4px}
 <p>Choose a bar or date to see which varieties people requested that Saturday. The menu changes what the bars measure.</p><div id="chart" class="chart"></div><div class="axis" id="axis"></div><div id="weekPick"><button id="earlier" aria-label="Previous Saturday">←</button><select id="week" aria-label="Saturday date"></select><button id="later" aria-label="Next Saturday">→</button><button id="latest">Latest</button></div><output id="detail" aria-live="polite"></output>
 <div class="row weeklyTitle"><h3 id="selectedDate"></h3><button id="overall">Most sought overall ↑</button></div>
 <p id="weeklyRule"></p>
-<div class="vidtip"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.8v8.4l6-4.2Z" fill="currentColor"/></svg> Tap a name for photos and videos. Tap Add to save it to your Grow List.</div>
+<div class="vidtip"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5.8v8.4l6-4.2Z" fill="currentColor"/></svg> A play icon means videos are available. Tap a name to open its page or Add to save it to your Grow List.</div>
 <table aria-labelledby="selectedDate" aria-describedby="weeklyRule"><thead><tr><th>Rank</th><th>Variety</th><th>People</th><th>Share</th></tr></thead><tbody id="weeklyRows"></tbody></table>
 <p id="weeklyEmpty" hidden>Fewer than three people requested any one variety in this thread.</p>
 <div class="tools"><a href="#weekPick">↑ Choose another date</a><a href="#weeklyMethod">How weekly rankings work</a></div></article>
@@ -466,7 +466,10 @@ function leadersIn(parent,leaders,empty){
  for(const [i,[name]] of leaders.entries()){
   if(i)parent.append(document.createTextNode(' & '));
   const line=tag(parent,'span',name,'leaderName');
-  if(window.tlcProfiles)line.prepend(window.tlcProfiles.icon(name));
+  if(window.tlcProfiles){
+   line.prepend(window.tlcProfiles.icon(name));
+   window.tlcProfiles.markVideo(line,name);
+  }
   labelTraits(line,name);
  }
 }

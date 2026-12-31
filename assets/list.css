@@ -13,3 +13,6 @@ a.cultivarLink strong{font:inherit;min-width:0}
 #watchBox .photoFilter{display:flex;gap:7px;align-items:center;cursor:pointer;font:600 14px system-ui;min-height:36px}
 .photoFilter input{width:17px;height:17px;margin:0;accent-color:#20503d}
 #videoResults a span{flex:0 0 auto;max-width:40%;text-align:right}
+
+.videoMarker{display:inline-block;width:14px;height:14px;margin-left:4px;vertical-align:-2px;color:#a64122}
+.tile .videoMarker{color:inherit}

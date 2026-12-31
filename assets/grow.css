@@ -27,8 +27,8 @@ body label.glCheck .glDone{font-weight:700}
 label.glWide{width:100%;flex-direction:row;justify-content:flex-start;padding:12px 14px;background:#e6eddf;border-radius:10px;margin:0 0 16px;gap:10px}
 body label.glWide span{font:650 15px system-ui}
 .glToast{position:fixed;inset:auto 0 calc(14px + env(safe-area-inset-bottom));z-index:15;margin:auto;width:fit-content;max-width:min(92%,520px);padding:6px 10px 6px 16px;background:#163e32;color:white;box-shadow:0 4px 22px #173f3233;border-radius:14px;font:500 14px/1.4 system-ui;overflow-wrap:anywhere}
-.glToast:not([hidden]){display:flex;align-items:center;gap:12px}
-.glToast button{position:static;background:none;padding:8px;color:#ffe497;font:700 14px system-ui;text-decoration:underline;border:0;min-height:44px;cursor:pointer}
+.glToast:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap}.glToast>span{flex:1 1 120px}
+.glToast a{display:flex;align-items:center;flex:none;padding:6px 2px;text-underline-offset:3px;color:#ffe497;font:700 14px system-ui;text-decoration:underline;border:0;min-height:44px;cursor:pointer}
 .glRow{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
 .glRow>:first-child{min-width:0;overflow-wrap:anywhere}
 #glRows .glRow,#videoResults .glRow{border-bottom:1px solid #d8ddcf;min-height:56px;padding:4px 0;font-weight:600}
