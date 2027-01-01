@@ -465,7 +465,7 @@ button.watch::after{content:"";position:absolute;inset:-9px -4px}
 <p>Each variety counts once for plant stature and once for fruit size. Each bar shows only the varieties we can classify. Add the unknowns to get your full list size.</p></article>
 <article><h3>What the totals include</h3>
 <p id="countsNote"></p>
-<p>Seed requests include open weeks and special events. We count grants only for reviewed Saturdays. We count a clear offer or a mark from the requester once for that request. We can’t tell whether seeds arrived.</p>
+<p>Seed requests include open weeks and special events. Members arrange seed exchanges in the TLC Facebook group. For Saturdays we’ve reviewed, we count a request as granted if someone clearly offered seeds or the requester marked it as granted. We can’t tell whether the seeds arrived.</p>
 <p><b>Variety names</b> counts different names in recommendations and seed requests. We combine spellings when we know they mean the same tomato. Some names may still overlap. A variety with only a video or photo can have a page without adding to this total.</p></article>
 <article><h3>How we count videos</h3>
 <p>We count each video linked from a variety page once. We add up the full lengths of those videos and round the total to the nearest hour.</p>
@@ -564,7 +564,7 @@ function locate(){
 window.addEventListener('scroll',locate,{passive:true});locate();
 const reviewed=w.filter(x=>x[0]<=d.through);
 const stats=d.stats,number=n=>n.toLocaleString('en-US');
-for(const [k,label] of Object.entries({comments:'Comments & replies',varieties:'Variety names',endorsements:'Recommendations',recommended:'Varieties recommended',requests:'Seed requests',grants:'Seed requests granted',videoCount:'Videos indexed',videoHours:'Hours of video',videoTimestamps:'Unique timestamps'})){
+for(const [k,label] of Object.entries({threads:'Threads',comments:'Comments & replies',varieties:'Variety names',endorsements:'Recommendations',recommended:'Varieties recommended',requests:'Seed requests',videoCount:'Videos indexed',videoHours:'Hours of video',videoTimestamps:'Unique timestamps'})){
  const box=node('div','');box.append(node('strong',number(stats[k])),node('span',label));el('numbers').append(box);
 }
 el('countsNote').textContent='We reviewed '+number(d.coverage[1])+' comments and replies in '+d.coverage[0]+' favorites discussions, '+number(stats.weeklyComments)+' direct comments on '+w.length+' Saturday posts and '+number(stats.specialComments)+' special event entries. The total includes comments that didn’t name a tomato.';
