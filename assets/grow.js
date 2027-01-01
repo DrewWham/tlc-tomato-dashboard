@@ -175,7 +175,7 @@ window.Grow = (() => {
       const name = fields[nameCol] || '';
       const path = /^https:\/\/drewwham\.github\.io\/tlc-tomato-dashboard\/variety\/([a-z0-9-]+)\/?(?:[?#].*)?$/.exec(fields[urlCol]||'')?.[1];
       const linked = aliases.get(path) || path;
-      const named = slug(name) || aliases.get(guideKey(name).replace(/[.']/g,'').replace(/ +/g,'-'));
+      const named = slug(name) || slug(window.varietyIndex.searchAliases?.[guideKey(name)] || "") || aliases.get(guideKey(name).replace(/[.']/g,'').replace(/ +/g,'-'));
       const id = catalog.has(linked) ? linked : named;
       if (!catalog.has(id) || (catalog.has(named) && named!==id) || fields.length>headers.length) {
         skipped.push((name.slice(0,120)||'Entry '+(i+1)) + (named && named!==id?' (name and link disagree)':''));
