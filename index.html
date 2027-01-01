@@ -342,7 +342,7 @@ button.watch::after{content:"";position:absolute;inset:-9px -4px}
 <table aria-labelledby="favheading"><thead id="favhead"></thead><tbody id="favbody"></tbody></table>
 <p id="favProgress" role="status"></p>
 <button type="button" id="favMore" hidden aria-controls="favbody">Show more</button>
-<p id="favempty" hidden>No variety reached the threshold for this list. Try Top Tomato Varieties.</p>
+<p id="favempty" hidden>No varieties qualify for this list yet. Try Top Tomato Varieties.</p>
 <div class="tools"><a href="#tabs">↑ Change list</a><a href="#seeds">Seed requests ↓</a></div></article>
 </section>
 <section id="seeds"><div class="row cap"><h2>Seed requests</h2></div>
@@ -368,28 +368,43 @@ button.watch::after{content:"";position:absolute;inset:-9px -4px}
 <p id="weeklyEmpty" hidden>Fewer than three people requested any one variety in this thread.</p>
 <div class="tools"><a href="#weekPick">↑ Choose another date</a><a href="#weeklyMethod">How weekly rankings work</a></div></article>
 </section>
-<section id="methods"><h2>How rankings work</h2><p>Comments were collected from selected discussions in the TLC Facebook group and checked for duplicates. Different spellings of the same tomato were grouped together. The rankings show which tomatoes members recommend most often and which seeds they’re looking for.</p><p id="countsNote"></p>
-<p><strong>Video totals</strong> include every YouTube video linked from a variety page. We count each video once and round the combined full runtime to the nearest hour. Each linked moment counts once per video, even when several varieties share it. Separate jumps to tastings and scores count too.</p>
+<section id="methods"><h2>How rankings work</h2>
+<p>We read selected discussions in the Tomato Lover’s Collective &amp; Swap (TLC) Facebook group. These lists reflect the members who joined in. A question about cherry tomatoes, for example, gives cherries more chances to come up.</p>
 <div class="guide">
-<article><h3>Seed requests</h3>
-<p>Each Seed Seeking Saturday or Santa Wish List is a separate event. Only people who asked for at least one named variety count toward the event total. On Saturdays, only top-level comments count. Asking for the same seeds twice in one event counts as one request. Asking again next week adds another.</p>
-<p>Known spelling variations count together. Ambiguous names are excluded. A first appearance is the earliest recorded request for a variety. For Saturdays, the comparison covers earlier Saturdays only.</p></article>
-<article id="weeklyMethod"><h3>Weekly and cumulative demand</h3>
-<p><b>Weekly rankings</b> show the top ten ranks for each event, including ties. At least three people must request a variety. Share is the percentage of people requesting seeds in that event who asked for the variety. Shares can add up to more than 100% because one person can ask for several varieties. The chart menu changes the bars only.</p>
-<p><b>Most sought</b> adds up requests across reviewed seed-seeking events. The same person can count again in a different event. The list shows up to 50 varieties with at least three requests. More events break ties, followed by alphabetical order at the cutoff. Open threads appear in weekly results and the chart. Only reviewed events count toward Most sought and Trending requests.</p></article>
-<article><h3>Rising interest</h3>
-<p>For each period, a variety’s share is its request count divided by the total number of people requesting seeds, counted separately in each event. The gain is the share in the latest four reviewed weeks minus the share in the preceding eight. A move from 2% to 5% is a gain of 3 percentage points (pp).</p>
-<p>To qualify, a variety needs a positive gain and at least five requests across two or more recent weeks. The same people can ask again in later events.</p></article>
-<article><h3>TLC community favorites</h3>
-<p>Favorites count recommendations. Someone who recommends the same tomato in three discussions counts once for that variety in the selected period. A seed request alone never counts as a recommendation. Likes and conflicting reports are excluded. Counts rely on display names, so two people with the same name may count as one.</p>
-<p>Top Tomato Varieties ranks the varieties in this index by the number of people who recommended each one across all reviewed discussions. Select traits to rank just the matching varieties. Equal counts share a rank, even across batches of 100. Zero means no recommendations were recorded. Trait labels draw on grower reports, variety descriptions and timestamped videos. Coverage is incomplete. Focused questions can give some types more exposure.</p>
-<p><strong>How we assign Standard stature.</strong> Growth habit and plant stature are separate. A dwarf can be indeterminate. We use Standard when a grower or source documents a non-dwarf plant. We also infer Standard when a reliable source confirms determinate, semi-determinate or indeterminate growth and a completed review finds no evidence of dwarf, mini dwarf or micro dwarf stature. If evidence conflicts, we withhold the inference until the conflict is resolved.</p>
-<p><b>Top 40 Contributor Favorites</b> ranks up to 40 tomatoes recommended by the 40 members who shared recommendations in the most discussions, plus everyone tied for 40th place. Each discussion counts once per person, even if they recommend the same tomatoes every time. Each member counts once per variety. Ties favor more all-time TLC recommendations, then alphabetical order.</p>
-<p>Annual lists group recommendations by the year each discussion began. Later replies stay with the original discussion. A single question can dominate a year, so totals across years are hard to compare. Enduring Favorites ranks varieties by their lower recommendation count across 2025 and 2026, with at least three in each.</p>
-<p>Trending compares the share of contributors recommending each variety with the previous year. A variety needs at least five supporters in the featured year. We recalculate the change after leaving out each discussion individually. We also leave out each specialty topic in turn across both years, such as all paste and sauce discussions. The gain must stay positive in every comparison. General favorites stay in the topic comparisons. Seed requests are ranked separately.</p></article>
+<article><h3>What counts as a favorite?</h3>
+<p>We look for a clear recommendation, like “I grow this one every year.” Likes and seed requests don’t count. If someone gives mixed or negative feedback about the same tomato in the period we’re counting, we leave out their vote for it.</p>
+<p>One person recommending three tomatoes adds one person and three recommendations. Recommending the same tomato again adds no extra vote. We use display names, so two people with the same name can look like one.</p>
+<p><b>Top Tomato Varieties</b> counts people across all years. Equal counts share a rank. Choose traits to rank just the varieties that match all of them.</p></article>
+<article><h3>What’s trending each year?</h3>
+<p>We compare the percentage of people who recommended a tomato with the year before. We count everyone who recommended at least one tomato that year. Each reply stays in the year its discussion started.</p>
+<p>Going from 2 in 100 people to 5 in 100 is a gain of 3 percentage points (pp). At least five people must recommend the tomato in the newer year.</p>
+<p>Could one question explain the rise? We set aside one discussion at a time and count again. Then we try setting aside a whole topic, like all paste and sauce questions in both years. We keep general favorites in these topic checks.</p>
+<p>Only tomatoes that gain ground every time make the cut. We rank them by their smallest gain, including the original comparison.</p></article>
+<article><h3>Two more ways to find favorites</h3>
+<p><b>Enduring Favorites</b> looks for steady support. At least three people must recommend a tomato in each of 2025 and 2026. If 12 people recommended it one year and 8 the other, we use 8 to rank it. The people can be different each year. We also check that the tomato has an all-time recommendation.</p>
+<p><b>Top 40 Contributor Favorites</b> shows up to 40 tomatoes. We look at the 40 members who recommended tomatoes in the most discussions. Everyone tied for 40th joins the group. A tomato needs at least three votes from that group.</p></article>
+<article id="weeklyMethod"><h3>How we count seed requests</h3>
+<p>On Seed Seeking Saturdays we count requests made directly on the post. We skip replies to other comments. We need a variety name to count a request.</p>
+<p>Asking for the same tomato twice in one event counts once. Asking again at another event adds another request.</p>
+<p><b>Weekly seed rankings</b> show the top 10 ranks, including ties. At least three people must ask for a variety. If 10 of 50 people asking for seeds want it, its share is 20%. People can ask for several tomatoes, so shares can add up to more than 100%.</p>
+<p id="santaMethod" hidden></p></article>
+<article><h3>Which seeds are in demand?</h3>
+<p><b>Most sought all-time</b> adds up requests from all reviewed events. We show up to 50 varieties with at least three requests. More events break ties, then we use alphabetical order.</p>
+<p><b>Trending requests</b> compares the last four reviewed weeks with the eight before them. We count people once per event, then check what percentage asked for each tomato. We show up to 10 varieties with the biggest increases. Each needs at least five requests spread over at least two of the last four weeks.</p>
+<p>Open events appear in the chart and headline totals. These two lists wait until we finish reviewing them.</p></article>
+<article><h3>Variety labels and your Grow List</h3>
+<p>We check grower reports, variety descriptions and videos. A missing label means we don’t have a clear answer yet. A filter shows only varieties with that label.</p>
+<p><b>Standard stature</b> means a plant isn’t a dwarf. Growth habit tells us how it grows. Even a dwarf can be indeterminate. Sometimes we have to infer Standard. First we confirm a growth habit (determinate, semi-determinate or indeterminate). Then we check for dwarf, mini dwarf or micro dwarf traits. If we find any, or the reports disagree, we don’t assume Standard.</p>
+<p>Each variety counts once for plant stature and once for fruit size. Each bar shows only the varieties we can classify. Add the unknowns to get your full list size.</p></article>
+<article><h3>What the totals include</h3>
+<p id="countsNote"></p>
+<p><b>Variety names</b> counts different names in recommendations and seed requests. We combine spellings when we know they mean the same tomato. Some names may still overlap. A variety with only a video or photo can have a page without adding to this total.</p></article>
+<article><h3>How we count videos</h3>
+<p>We count each video linked from a variety page once. We add up the full lengths of those videos and round the total to the nearest hour.</p>
+<p>A timestamp is a moment you can jump to. If three tomatoes link to the same moment in one video, that’s one timestamp. A tasting and a score at different times count as two.</p></article>
 </div></section>
 <section id="sources"><h2>Source threads</h2>
-<p>These rankings draw on selected discussions in the Tomato Lover’s Collective &amp; Swap (TLC) Facebook group. Source dates show when discussions began. All replies count toward that same year. Only visible responses were reviewed, so results reflect volunteers and may change as people reply.</p>
+<p>Dates show when each discussion started. We could only review comments we could see. Counts may change as members reply.</p>
 <article id="saturdays"><h3>Seed-seeking events</h3>
 <p id="weekSummary"></p><div id="dates"></div></article>
 <article class="directory" id="discussions"><h3>Favorites and recommendations</h3>
@@ -472,7 +487,7 @@ const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;r
 el('stamp').textContent='Updated '+fmt(d.checked);
 const specials=d.specials||[],closed=specials.filter(e=>e.reviewed);
 const eventName=e=>'Santa Wish List '+e.date.slice(0,4);
-const trendNote='Each person counts once per event, even if they request several varieties. Saturday through Friday counts as one week, even with two events.';
+const trendNote='A week runs from Saturday through Friday. If you ask at both Saturday and Santa events that week, you count once in each event.';
 const links=Array.from(document.querySelectorAll('nav a'));
 function locate(){
  const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=135).pop()||links[0];
@@ -486,7 +501,7 @@ const stats=d.stats,number=n=>n.toLocaleString('en-US');
 for(const [k,label] of Object.entries({threads:'Threads',comments:'Comments & replies',varieties:'Variety names',endorsements:'Recommendations',growers:'People sharing favorites',requests:'Seed requests',videoCount:'Videos indexed',videoHours:'Hours of video',videoTimestamps:'Unique timestamps'})){
  const box=node('div','');box.append(node('strong',number(stats[k])),node('span',label));el('numbers').append(box);
 }
-el('countsNote').textContent='The totals at the top include open events. Most sought and Trending requests use reviewed events only. The archive covers '+d.coverage[0]+' scored discussions ('+number(d.coverage[1])+' comments and replies), '+w.length+' Saturdays ('+number(stats.weeklyComments)+' top-level comments) and '+number(stats.specialComments)+' special-event entries. The variety total covers both seed requests and recommendations, with known spelling variants grouped together. Some names may still describe the same tomato. “People sharing favorites” counts each person who recommended at least one variety once across all years. If one person recommends three varieties, that adds one person and three recommendations. People requesting seeds are counted separately for each event. Adding those counts would count repeat participants more than once.';
+el('countsNote').textContent='We reviewed '+number(d.coverage[1])+' comments and replies in '+d.coverage[0]+' favorites discussions, '+number(stats.weeklyComments)+' direct comments on '+w.length+' Saturday posts and '+number(stats.specialComments)+' special event entries. The total includes comments that didn’t name a tomato.';
 const guideKey=name=>name.toLowerCase().trim().replace(/’/g,"'").replace(/\s+/g,' ');
 
 const more=el('watchBox').querySelector('.more'),box=document.querySelector('#watchBox'),list=box.querySelector('#clipList');
@@ -779,7 +794,7 @@ function entry(id,date,label,count){
  el(id).append(item);
 }
 for(const [key,days] of months)entry('dates',key,days.join(', '),days.length+' threads');
-el('discussionSummary').textContent=d.coverage[1].toLocaleString('en-US')+' comments and replies reviewed in '+d.sources.length+' of '+d.indexed+' archived discussions. The other discussions help date first appearances only.';
+el('discussionSummary').textContent='We used '+d.sources.length+' of the '+d.indexed+' discussions we saved for the favorites rankings. We reviewed '+number(d.coverage[1])+' comments and replies in those discussions.';
 d.sources.forEach(([day,title,count])=>entry('topics',fmt(day),title,count+' reviewed'));
 const contributorPanel='TLC Contributors’ Picks';
 const {size:groupSize,minimumThreads}=d.contributorGroup;
@@ -790,11 +805,11 @@ function favorite(){
  const panel=period,rows=favoriteRows(panel),posts=d.subsets[panel].map(j=>d.sources[j]);
  el('favTraits').hidden=panel!=='All-Time';
  const filtering=panel==='All-Time'&&activeTags.size>0;
- el('favempty').textContent=filtering?'No varieties match all selected traits. Try clearing a filter.':'No variety reached the threshold for this list.';
+ el('favempty').textContent=filtering?'No varieties match all selected traits. Try clearing a filter.':'No varieties qualify for this list yet.';
  for(const b of el('features').children)b.setAttribute('aria-pressed',String(b.value===period));
  el('favheading').textContent=titles[period]+(filtering?' · '+[...activeTags].sort().join(' + '):'');
- el('favquestion').textContent=filtering?'Which varieties match all your selected traits?':contributors?'Which tomatoes do TLC’s most consistent contributors recommend?':enduring?'Which varieties did people recommend in both years?':rising?'Which varieties gained the most ground from '+prior+' to '+period+'?':'Which varieties did the most people recommend'+(period==='All-Time'?' across all reviewed discussions?':' in discussions started in '+period+'?');
- el('favsub').textContent=panel==='All-Time'?'Ranked by people who recommended each variety. Equal counts share a rank. Zero means no recommendations in the reviewed discussions.':contributors?'This list shows up to 40 favorites of the 40 TLC members who recommended tomatoes in the most discussions. Counting everyone tied for 40th, '+groupSize+' people qualified with at least '+minimumThreads+(minimumThreads===1?' discussion':' discussions')+' each. The “All” column counts everyone who recommended the variety, including members of this group.':enduring?'Each column counts people who recommended the variety in discussions started that year. At least three must recommend it each year. The lower count sets the rank and bar length.':rising?'People shows supporters in '+prior+' → '+period+'. Gain (pp) is the smallest increase in share that survives both the individual discussion and specialty topic checks.':'Each person counts once per variety, even across several threads. A variety needs at least three recommendations. Threads shows how many discussions included one.';
+ el('favquestion').textContent=filtering?'Which varieties match all your selected traits?':contributors?'Which tomatoes do TLC’s most frequent contributors recommend?':enduring?'Which varieties did people recommend in both years?':rising?'Which varieties gained the most ground from '+prior+' to '+period+'?':'Which varieties did the most people recommend'+(period==='All-Time'?' across all reviewed discussions?':' in discussions started in '+period+'?');
+ el('favsub').textContent=contributors?'We chose the 40 people who recommended tomatoes in the most discussions. Ties brought the group to '+groupSize+' people with at least '+minimumThreads+' discussions each. “All” counts everyone who recommended the tomato, including this group.':enduring?'At least three people recommended each tomato in each year. The smaller count sets its rank and bar length.':rising?'People shows how many people picked each tomato by year ('+prior+' → '+period+'). Gain is the smallest rise in the percentage who picked it across our checks. From 2% to 5% is 3 percentage points (pp).':'We count each person once per tomato. Equal counts share a rank. Zero means we found no recommendations in the discussions we reviewed.';
  const context=[posts.length+(rising?' discussions compared':' supporting discussions')];
  if(rising)context.push(d.annualGrowers[prior]+' contributors in '+prior+' · '+d.annualGrowers[period]+' in '+period);
  if(contributors)context.unshift(number(d.totals[panel])+' recommendations from these '+groupSize+' people across all varieties');
@@ -811,18 +826,23 @@ function favorite(){
  el('favcontext').textContent=context.join(' · ');
  el('favwhy').open=false;
  const rules=el('favrules');
- rules.replaceChildren(node('p','A favorite, a repeat planting choice or a positive surprise can count as a recommendation. Each person counts once per variety in the selected period. Mixed or negative feedback from the same person cancels their recommendation for that variety in that period. Counts of people are estimates based on display names.'));
+ rules.replaceChildren(node('p','We count favorites and tomatoes people say they’d grow again. Likes and requests for seeds don’t count. We count each person once per tomato in the period we’re looking at. Mixed or negative feedback from that person in the same period cancels their vote for that tomato. We use display names to estimate how many people took part.'));
  if(contributors){
-  rules.append(node('p','Each discussion with at least one qualifying recommendation counts once per person. More comments or a longer list in the same discussion add no extra credit. Recommending the same tomato in five discussions counts as five discussions for membership and one recommendation for that tomato. Membership updates with each refresh.'));
-  rules.append(node('p','At least three members of this group must recommend a variety. Up to 40 varieties are ranked by how many group members recommended each tomato. Ties favor more recommendations across all reviewed TLC discussions, then alphabetical order. Bars compare each count with the leader. Seed requests are excluded.'));
- }else if(panel==='All-Time')rules.append(node('p','Each person counts once per variety across all discussions. Thread counts are shown for context and do not break ties. Use Show more to continue through the list.'));
- else rules.append(node('p','Each recommendation counts toward the year the discussion began, including replies posted later. More supporting discussions break ties. The list shows the top ten ranks, including ties.'));
- if(rising){
-  rules.append(node('p','For each year, divide the number of people recommending a variety by everyone who recommended any variety. A rise from 2% to 5% is a gain of 3 percentage points. Zero means no recorded supporters in the reviewed discussions.'));
-  rules.append(node('p','At least five people must recommend the variety in '+period+'. First we leave out one discussion at a time from either year. Separately, we leave out one specialty topic at a time from both years, keeping general favorites. For example, a tomato must still gain share without any paste and sauce discussions. We recount contributors each time. We rank by the smallest gain that remains, using unrounded numbers. Only positive gains qualify. More supporting threads in '+period+' break ties. The mix of questions can still affect the results.'));
+  rules.append(node('p','If you recommend the same tomato in five discussions, that’s five discussions toward joining the group and one vote for the tomato. Multiple comments in one discussion still count as one discussion.'));
+  rules.append(node('p','We show up to 40 tomatoes with at least three votes from the group. More votes from the group put a tomato higher. If there’s a tie, we look at votes from the whole community, then use alphabetical order.'));
+ }else if(panel==='All-Time'){
+  rules.append(node('p','Threads shows how many discussions included a recommendation for the tomato. That number doesn’t break ties. Select Show more to see the next 100 varieties.'));
+  if(filtering)rules.append(node('p','We rank only varieties with every label you picked. Some varieties still need labels. The discussion list below covers all varieties.'));
+ }else{
+  rules.append(node('p','We count each year separately. A reply goes with the year the discussion started, even if it came later. We show the top 10 ranks, including ties.'));
+  if(rising){
+   rules.append(node('p','Each year we ask what percentage of people who recommended any tomato picked this one. At least five people must have picked it in '+period+' before we start the checks.'));
+   rules.append(node('p','Could one popular discussion explain the jump? We leave out one discussion, count again, then put it back before trying the next one. We also try leaving out one whole topic at a time across both years. For example, we skip all posts asking about paste and sauce tomatoes but keep general favorites.'));
+   rules.append(node('p','We recount both the people who picked this tomato and everyone who picked any tomato each time. The share must rise every time. We use the smallest gain we find, including the original comparison. That’s why the gain can look smaller than the full counts suggest.'));
+   rules.append(node('p','We rank before rounding. If gains tie, more discussions recommending the tomato in '+period+' break the tie. The mix of questions can still affect the results.'));
+  }else if(enduring)rules.append(node('p','The same person can count in both years. The tomato also needs an all-time recommendation. For example, 12 votes in 2025 and 8 in 2026 give a tomato 8 for ranking. More discussions recommending it across all years break ties. That count appears below its name.'));
  }
- if(enduring)rules.append(node('p','Each year is counted independently. A person can count in both years. Ties use the number of discussions supporting the variety across all years. Those counts appear below each name.'));
- if(filtering)rules.append(node('p','These are the source discussions for the full ranking. The filter changes which varieties are shown.'));
+ rules.append(node('p','The longest bar marks the leader. The other bars show how close each tomato came.'));
  rules.append(node('b',rising?'Discussions used for the two annual totals':'Discussions with recommendations'));
  const list=node('ul','');for(const [day,topic] of posts)list.append(node('li',fmt(day)+' · '+topic));rules.append(list);
  el('favlink').href='#discussions';el('favlink').textContent='All topics and review counts';
@@ -856,7 +876,7 @@ for(const key of ['All-Time','2026','2025','Enduring Favorites',contributorPanel
  function update(){
  const rows=d.picks[key],first=rows[0],leaders=rows.filter(r=>r[3]===first[3]);
  btn.className='tile';btn.value=key;btn.setAttribute('aria-controls','favlist');
- const summary=!first?'Below reporting threshold':key===contributorPanel?first[1]+' of '+groupSize+' recommended it':d.annualGrowers[key]?'+'+first[1].toFixed(2)+' pp · '+(Number(key)-1)+' to '+key:key==='Enduring Favorites'?first[4]+' in 2025 · '+first[5]+' in 2026':first[1]+' recommendations'+(leaders.length>1?' each':'')+' · '+first[2]+' threads';
+ const summary=!first?'No varieties qualify yet':key===contributorPanel?first[1]+' of '+groupSize+' recommended it':d.annualGrowers[key]?'+'+first[1].toFixed(2)+' pp · '+(Number(key)-1)+' to '+key:key==='Enduring Favorites'?first[4]+' in 2025 · '+first[5]+' in 2026':first[1]+' recommendations'+(leaders.length>1?' each':'')+' · '+first[2]+' threads';
  const lead=node('strong','');
  leadersIn(lead,leaders,'No matches');
  btn.replaceChildren(node('b',titles[key]),lead,node('span',summary));
@@ -876,11 +896,11 @@ function render(i,title){
  part('heading').textContent=i===2?title+' · Top 50':title;
  const earlier=reviewed.slice(-12,-4),recent=reviewed.slice(-4);
  part('question').textContent=['Which seeds did the most people ask for on '+fmt(last[0])+'?',
-  'Which varieties attracted a larger share of people requesting seeds?',
+  'Which seeds are more popular lately?',
   'Which varieties received the most seed requests across reviewed events?'][i];
  part('sub').textContent=[
   'Share is the percentage of the '+last[1]+' people requesting seeds that Saturday who asked for each variety.',
-  'The arrow compares the percentage of people asking for each variety in the previous eight weeks and the latest four reviewed weeks. Each person counts once per event. Gain is the difference in percentage points (pp).',
+  'The arrow shows the share of people asking for each tomato in the earlier eight weeks and the latest four. A rise from 2% to 5% is a gain of 3 percentage points (pp).',
   'One person asking for the same variety on three Saturdays counts as three requests. Weeks shows how many Saturdays included a request.'][i];
  part('context').textContent=[
   'Seed Seeking Saturday · '+fmt(last[0])+(d.open?' · Still open, totals may change':' · Reviewed'),
@@ -904,11 +924,11 @@ function render(i,title){
  part('why').open=false;
  const rules=part('rules');
  rules.replaceChildren(node('p',[
-  'Only visible top-level comments requesting identifiable varieties count. At least three people must request a variety. Each person may request several varieties, so shares can total more than 100%.',
-  'For each period, divide requests for a variety by the total number of people requesting seeds, counted separately in each event. A change from 2% to 5% adds 3 percentage points. A variety needs a positive gain and at least five requests across two or more recent weeks. The request count covers the recent four weeks. Rankings use unrounded gains.',
-  'Known spelling variants count together. Each person counts once per variety per Saturday. A variety needs three requests. More weeks break ties. Repeat requests can move a variety up the list.'][i]));
+  'We count requests made directly on the Saturday post. We skip replies to other comments. At least three people must ask for the variety. People can ask for several tomatoes, so shares can add up to more than 100%.',
+  'We count each person once per event, then work out what percentage asked for each tomato. The request count covers the last four reviewed weeks. A tomato needs at least five requests across at least two of those weeks and a higher share than before. We rank gains before rounding.',
+  'We combine known spellings. Each person counts once per tomato each Saturday. A tomato needs at least three requests. More Saturdays with requests break ties.'][i]));
  if(i===1&&specials.length)rules.append(node('p',trendNote));
- if(i===2&&closed.length)rules.replaceChildren(node('p','Known spelling variants count together. Each person counts once per variety in each event. Three requests qualify. More events break ties.'));
+ if(i===2&&closed.length)rules.replaceChildren(node('p','We combine known spellings. Each person counts once per tomato in each event. A tomato needs at least three requests. If counts tie, the tomato requested in more events comes first.'));
  rules.append(node('p',(i===0?'The list shows the top ten ranks, including ties.':i===2?'The list shows up to 50 varieties. Alphabetical order breaks any remaining ties at the cutoff.':'The list shows up to ten varieties.')+' Bar lengths compare each result with the leader in this list.'));
  const tr=node('tr','');for(const h of ['Rank','Variety',...([['People','Share'],['Gain (pp)','Recent requests'],['Requests',closed.length?'Events':'Weeks'],['People','Threads']][i])])tr.append(node('th',h));
  growHeading(tr);part('head').replaceChildren(tr);part('body').replaceChildren();part('empty').hidden=a.length>0;
@@ -930,7 +950,7 @@ function card(id,title,i){
  const [name,n,m]=rows[0]||[];
  const joint=leaders.length>1;
  const label=leaders.length+' tied leaders';
- const summary=!rows.length?'Below reporting threshold':[
+ const summary=!rows.length?'No varieties qualify yet':[
    n+(joint?' people per variety':' people requested it')+' · '+fmt(last[0])+(d.open?' (open)':''), d.shares[0]?.map(v=>v.toFixed(2)+'%').join(' → ')+' of people requesting seeds',
    n+' requests in '+m+(closed.length?' events':' weeks') ][i]+(joint&&i!==0?' each':'');
  btn.className='tile';
@@ -984,7 +1004,8 @@ if(specials.length){
  button.onclick=()=>{selectWeek(timeline.findIndex(t=>t.event===e));el('weekPick').scrollIntoView();week.focus({preventScroll:true})};
  box.append(grid,node('p','Each person could ask for up to five varieties. Each request counts once per person per variety, even if the wish was granted.'),node('p',!e.reviewed?'Open wishes appear here until review.':!e.included?'Included in overall demand. Trends update when this week is reviewed.':e.week>=reviewed.at(-12)[0]?'Included in overall demand and the current trend comparison.':'Included in overall demand. This event is outside the current trend window.'),button);
  el('holiday').append(box);
- el('methods').append(node('p','The Santa Wish List includes personal requests in top-level comments, images and replies. Offers, thank-yous and requests without a variety name are excluded. The five-wish cap may concentrate demand compared with regular Saturdays. '+trendNote+' First appearances on regular Saturdays use the Saturday archive alone.'));
+ el('santaMethod').hidden=false;
+ el('santaMethod').textContent='For the Santa Wish List, we also count wishes in pictures and replies. We skip offers and thank-yous. Each person could ask for up to five varieties. '+trendNote;
  el('seedlist').setAttribute('aria-label','Seed demand');
  el('activity').querySelector('p').textContent='Choose a date or bar to see its rankings. Striped bars mark Santa wish lists. The menu changes the bars. Rankings always show the most requested varieties in the selected event.';
  week.setAttribute('aria-label','Seed request event');
@@ -998,7 +1019,7 @@ function selectWeek(i){
  const rows=timeline[i].rows,body=el('weeklyRows');
  el('weeklyEmpty').textContent='Fewer than three people requested any one variety in this thread.';
  el('selectedDate').textContent=(timeline[i].event?'Santa Wish List · '+fmt(day):'Most sought · '+fmt(day))+(isOpen(timeline[i])?' (open)':'');
- el('weeklyRule').textContent='Of the '+n+' people who requested seeds in this event, how many asked for each variety? Share expresses that count as a percentage. The list shows the top 10 ranks, including ties, with at least 3 people per variety.';
+ el('weeklyRule').textContent='Share is the percentage of the '+n+' people asking for seeds who wanted each tomato. We show the top 10 ranks, including ties. At least three people must ask for each tomato.'+(k===4?(timeline[i].event?' For Santa, we check earlier wish lists and Saturdays for first appearances.':' For first appearances, we check earlier Saturdays only.'):'');
  body.replaceChildren();el('weeklyEmpty').hidden=rows.length>0;
  let rank=0;
  rows.forEach(([label,count,share],j)=>{
@@ -1009,7 +1030,7 @@ function selectWeek(i){
   row.append(node('td',rank),cell,node('td',count),node('td',share.toFixed(2)+'%'));
   growCell(row,label,body.closest('table').tHead.rows[0]);body.append(row);
  });
- const defs=['','people requested at least one identifiable variety','requests, one per person per variety','different varieties requested','varieties requested for the first time in this archive'];
+ const defs=['','people requested at least one identifiable variety','requests, one per person per variety','different varieties requested',timeline[i].event?'varieties new to the seed request archive':'varieties new to Saturday requests'];
  el('detail').replaceChildren(node('b',labelFor(timeline[i])+(isOpen(timeline[i])?' (open)':'')+' · '+timeline[i].values[k]+' '+defs[k]),node('span',n+' people · '+r+' requests · '+v+' varieties · '+f+' first appearances'));
 }
 function browseWeek(i){
