@@ -65,7 +65,7 @@ window.Grow = (() => {
     return label;
   }
   const bar = make('div','','glBar');
-  bar.innerHTML = '<div><button aria-label="Open menu" aria-haspopup="dialog">☰</button><a class="glLogo" href="'+(home||'#')+'">The Tomato <em>Index</em></a><a href="'+home+'#grow">My Grow List <span class="glCount"></span></a></div>';
+  bar.innerHTML = '<div><button aria-label="Open menu" aria-haspopup="dialog">☰</button><a class="glLogo" href="'+(home||'#')+'">The Tomato <em>List</em></a><a href="'+home+'#grow">My Grow List <span class="glCount"></span></a></div>';
   const warning = make('div','Your list can’t be saved in this browser. Changes may be lost when you leave this page.','glWarning');
   warning.setAttribute('role','alert');
   warning.hidden = true;
@@ -75,7 +75,9 @@ window.Grow = (() => {
   drawer.setAttribute('aria-label','Site menu');
   const close = make('button','×');
   close.setAttribute('aria-label','Close menu');
-  drawer.append(close,make('strong','The Tomato Index'));
+  const brand = make('strong','The Tomato ');
+  brand.append(make('em','List'));
+  drawer.append(close,brand);
   for (const [dest,title] of [['grow','My 2027 Grow List'],['','Home'],['tabs','Community favorites'],
       ['seeds','Seed requests'],['activity','Weekly activity'],['videos','Search Tomato Varieties'],
       ['methods','Methods'],['sources','Sources']]) {
@@ -142,7 +144,7 @@ window.Grow = (() => {
   function importRows(text) {
     const rows = [];
     let row = [], field = '', quoted = false, closed = false;
-    const invalid = Error('Check the CSV format or try a fresh download from The Tomato Index.');
+    const invalid = Error('Check the CSV format or try a fresh download from The Tomato List.');
     if (text.includes('\0') || text.includes('\uFFFD')) throw invalid;
     text = text.replace(/^\uFEFF/,'')+'\n';
     for (let i=0; i<text.length; i++) {
@@ -367,7 +369,7 @@ window.Grow = (() => {
         row.append(title,control(name,id));
         rows.append(row);
       }
-      if (!rows.children.length) rows.append(make('p',total?'No selections match this filter.':'Tap Add beside a variety anywhere in the index. Your choices will appear here.'));
+      if (!rows.children.length) rows.append(make('p',total?'No selections match this filter.':'Tap Add beside a variety anywhere on the site. Your choices will appear here.'));
       if (focused) (rows.children[Math.min(pos,rows.children.length-1)]?.querySelector('input') || byId('glSearch')).focus({preventScroll:true});
     };
     read(); sync();

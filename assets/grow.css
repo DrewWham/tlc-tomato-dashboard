@@ -6,7 +6,7 @@ body:has(#profileGrow) header a:first-child{font:600 14px system-ui;letter-spaci
 .glBar a,.glMenu a{color:#173f32;text-decoration:none;font:650 13px system-ui}
 .glBar a:last-child{margin-left:auto;display:flex;align-items:center;gap:6px;min-height:44px}
 .glBar .glLogo,.glMenu strong{font:bold 22px Georgia,serif;letter-spacing:-1px}
-.glLogo em{color:#ac3f26}
+.glLogo em,.glMenu strong em{color:#ac3f26;font-style:italic}
 .glBar button,.glMenu button{background:none;border:0;color:#174735;font:22px system-ui;padding:0;width:44px;height:44px;margin-left:-10px;cursor:pointer}
 .glCount{border-radius:30px;background:#174735;color:white;font:700 12px system-ui;padding:4px 8px}
 .glWarning{padding:6px 12px;background:#ffe6c1;color:#63371a;font:600 13px system-ui;text-align:center}
