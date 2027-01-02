@@ -66,6 +66,13 @@ window.Grow = (() => {
   }
   const bar = make('div','','glBar');
   bar.innerHTML = '<div><button aria-label="Open menu" aria-haspopup="dialog">☰</button><a class="glLogo" href="'+(home||'#')+'">The Tomato <em>List</em></a><a href="'+home+'#grow">My Grow List <span class="glCount"></span></a></div>';
+  if (!profile) {
+    const logo = bar.querySelector('.glLogo');
+    const heading = make('h1');
+    heading.append(...logo.childNodes);
+    logo.append(heading);
+  }
+  bar.querySelector('.glLogo').after(make('span','Where grow lists are never final…','glTagline'));
   const warning = make('div','Your list can’t be saved in this browser. Changes may be lost when you leave this page.','glWarning');
   warning.setAttribute('role','alert');
   warning.hidden = true;
