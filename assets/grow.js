@@ -34,7 +34,6 @@ window.Grow = (() => {
   function sync() {
     for (const box of document.querySelectorAll('input[data-grow]')) box.checked = items.has(box.dataset.grow);
     for (const count of document.querySelectorAll('.glCount')) count.textContent = items.size;
-    if (!profile) byId('openGuide').textContent = items.size ? 'My 2027 Grow List →' : 'Build 2027 Grow List →';
     warning.hidden = !temporary;
     refresh();
   }
@@ -65,14 +64,23 @@ window.Grow = (() => {
     return label;
   }
   const bar = make('div','','glBar');
-  bar.innerHTML = '<div><button aria-label="Open menu" aria-haspopup="dialog">☰</button><a class="glLogo" href="'+(home||'#')+'">The Tomato <em>List</em></a><a href="'+home+'#grow">My Grow List <span class="glCount"></span></a></div>';
+  bar.innerHTML = '<div><button aria-label="Open menu" aria-haspopup="dialog">☰</button><a class="glLogo" href="'+(home||'#')+'">The Tomato <em>List</em></a><a href="'+home+'#grow" class="glSaved"><span class="glCount"></span><span>My Grow&nbsp;List</span></a></div>';
   if (!profile) {
     const logo = bar.querySelector('.glLogo');
     const heading = make('h1');
     heading.append(...logo.childNodes);
     logo.append(heading);
   }
-  bar.querySelector('.glLogo').after(make('span','Where grow lists are never final…','glTagline'));
+  bar.querySelector('.glLogo').after(make('span','Keeping your grow lists growing…','glTagline'));
+  const search = make(profile ? 'a' : 'button');
+  search.id = 'videoLaunch';
+  if (profile) search.href = home + '#videos';
+  else {
+    search.setAttribute('aria-haspopup','dialog');
+    search.setAttribute('aria-controls','watchBox');
+  }
+  search.innerHTML = '<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5.5 5.5" stroke-linecap="round"/></svg><span>Search Tomatoes</span>';
+  bar.firstElementChild.append(search);
   const warning = make('div','Your list can’t be saved in this browser. Changes may be lost when you leave this page.','glWarning');
   warning.setAttribute('role','alert');
   warning.hidden = true;
@@ -86,7 +94,7 @@ window.Grow = (() => {
   brand.append(make('em','List'));
   drawer.append(close,brand);
   for (const [dest,title] of [['grow','My 2027 Grow List'],['','Home'],['tabs','Community favorites'],
-      ['seeds','Seed requests'],['activity','Weekly activity'],['videos','Search Tomato Varieties'],
+      ['seeds','Seed requests'],['activity','Weekly activity'],['videos','Search Tomatoes'],
       ['methods','Methods'],['sources','Sources']]) {
     const a = make('a',title);
     a.href = home+'#'+dest;

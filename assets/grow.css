@@ -1,18 +1,32 @@
 /* Shared navigation and controls, including direct profile visits. */
 .glBar{position:sticky;top:0;z-index:10;background:#faf8f0;border-bottom:1px solid #cbd2c4;padding-top:env(safe-area-inset-top)}
-.glBar>div:first-child{display:grid;grid-template-columns:34px 1fr auto;align-items:center;width:min(1080px,93%);margin:auto;gap:3px 8px;padding:10px 0}
 body:has(#profileGrow) .glBar>div:first-child{max-width:584px}
 body:has(#profileGrow) header a:first-child{font:600 14px system-ui;letter-spacing:normal}
 .glBar a,.glMenu a{color:#173f32;text-decoration:none;font:650 13px system-ui}
-.glBar a:last-child{grid-area:1/3/3/4;margin-left:auto;display:flex;flex-direction:column-reverse;align-items:center;gap:2px;min-height:44px}
 .glMenu strong{font:bold 22px Georgia,serif;letter-spacing:-1px}
-.glTagline{grid-area:2/2;justify-self:start;color:#254d3d;font:italic clamp(12.5px,calc(5vw - 3.5px),19px)/1.2 Georgia,serif;letter-spacing:-.025em}
-.glBar .glLogo{justify-self:start;font:bold clamp(22px,calc(10vw - 10px),34px)/1.04 Georgia,serif;letter-spacing:-.05em;white-space:nowrap}
 .glLogo h1{font:inherit;letter-spacing:inherit;margin:0}
 .glLogo em,.glMenu strong em{color:#ac3f26;font-style:italic}
-.glBar button{grid-area:1/1/3/2}
+.glBar button:first-child{grid-area:1/1/3/2}
 .glBar button,.glMenu button{background:none;border:0;color:#174735;font:22px system-ui;padding:0;width:44px;height:44px;margin-left:-10px;cursor:pointer}
 .glCount{border-radius:30px;background:#174735;color:white;font:700 12px system-ui;padding:4px 8px}
+.glBar>div:first-child{display:grid;grid-template-columns:25px 1fr auto;grid-template-rows:auto auto;align-items:center;width:min(1080px,93%);margin:auto;gap:0 4px;--brand-size:clamp(21px,calc(11vw - 17.4px),34px)}
+.glBar .glLogo{grid-area:1/2;align-self:end;justify-self:start;font:bold var(--brand-size)/1.04 Georgia,serif;letter-spacing:-.05em;white-space:nowrap}
+.glTagline{grid-area:2/2;align-self:start;justify-self:start;margin-top:4px;color:#254d3d;font:italic calc(var(--brand-size)*.516)/1.2 Georgia,serif;letter-spacing:-.025em}
+.glBar .glSaved,.glBar #videoLaunch{display:grid;grid-template-columns:minmax(29px,auto) 1fr;align-items:center;gap:5px;font:650 13.5px/1.08 system-ui;letter-spacing:-.035em;text-align:left;width:100%;min-height:44px;height:auto;box-sizing:border-box;padding:0 0 0 8px;margin:0;position:relative}
+.glBar .glSaved{grid-area:1/3;padding-top:5px}
+.glBar #videoLaunch{grid-area:2/3;color:#ac3f26;padding-bottom:5px}
+.glBar #videoLaunch span{width:4.6em;white-space:normal}
+.glBar #videoLaunch svg{width:19px;height:19px;justify-self:center}
+.glBar #videoLaunch:hover{text-decoration:underline}
+.glBar .glCount{padding:3px 6px;box-sizing:border-box;text-align:center}
+.glBar .glSaved:before{content:'';position:absolute;left:0;top:12px;height:64px;border-left:1px solid #cbd2c4}
+@media(max-width:365px){
+ .glBar .glSaved span:last-child{width:4.6em}
+ .glBar .glSaved,.glBar #videoLaunch{font-size:12.5px;gap:4px;padding-block:0}
+}
+@media(max-width:430px){
+ .glBar .glCount{max-width:29px;padding-inline:2px;font-size:11px;letter-spacing:-.04em}
+}
 .glWarning{padding:6px 12px;background:#ffe6c1;color:#63371a;font:600 13px system-ui;text-align:center}
 dialog.glMenu{position:fixed;inset:0 auto 0 0;margin:0;padding:calc(18px + env(safe-area-inset-top)) 20px 26px;border:0;border-radius:0;width:min(340px,90%);height:100%;max-height:100%;background:#faf8f0;color:#173f32;cursor:auto}
 .glMenu::backdrop{background:#10291faf}
@@ -97,12 +111,8 @@ main table th.glCell{font-size:10px;text-transform:uppercase;letter-spacing:.1em
  main table .cultivarLink~:is(.shift,.traitLabel){padding-left:35px;font-size:12px}
  main nav{justify-content:space-between;gap:3px}
  main nav a{font-size:clamp(11px,3.4vw,14px)}
- .glBar a:last-child{font-size:11.5px}
- .glBar>div:first-child{column-gap:3px;grid-template-columns:34px 1fr 79px}
 }
 @media(max-width:370px){
- .glBar>div:first-child{grid-template-columns:34px 1fr auto}
- .glBar a:last-child{font-size:11px}
  .glCount{padding:4px 6px}
  main table .cultivarIcon{width:23px;height:23px}
  main table .cultivarLink~:is(.shift,.traitLabel){padding-left:28px}
