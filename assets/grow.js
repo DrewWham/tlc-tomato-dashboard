@@ -71,7 +71,7 @@ window.Grow = (() => {
     heading.append(...logo.childNodes);
     logo.append(heading);
   }
-  bar.querySelector('.glLogo').after(make('span','Keeping your grow lists growing…','glTagline'));
+  bar.querySelector('.glLogo').after(make('span','Keep your grow list growing…','glTagline'));
   const search = make(profile ? 'a' : 'button');
   search.id = 'videoLaunch';
   if (profile) search.href = home + '#videos';

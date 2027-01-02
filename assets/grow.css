@@ -11,7 +11,7 @@ body:has(#profileGrow) header a:first-child{font:600 14px system-ui;letter-spaci
 .glCount{border-radius:30px;background:#174735;color:white;font:700 12px system-ui;padding:4px 8px}
 .glBar>div:first-child{display:grid;grid-template-columns:25px 1fr auto;grid-template-rows:auto auto;align-items:center;width:min(1080px,93%);margin:auto;gap:0 4px;--brand-size:clamp(21px,calc(11vw - 17.4px),34px)}
 .glBar .glLogo{grid-area:1/2;align-self:end;justify-self:start;font:bold var(--brand-size)/1.04 Georgia,serif;letter-spacing:-.05em;white-space:nowrap}
-.glTagline{grid-area:2/2;align-self:start;justify-self:start;margin-top:4px;color:#254d3d;font:italic calc(var(--brand-size)*.516)/1.2 Georgia,serif;letter-spacing:-.025em}
+.glTagline{grid-area:2/2;align-self:start;justify-self:start;margin-top:4px;color:#254d3d;font:italic calc(var(--brand-size)*.587)/1.2 Georgia,serif;letter-spacing:-.025em}
 .glBar .glSaved,.glBar #videoLaunch{display:grid;grid-template-columns:minmax(29px,auto) 1fr;align-items:center;gap:5px;font:650 13.5px/1.08 system-ui;letter-spacing:-.035em;text-align:left;width:100%;min-height:44px;height:auto;box-sizing:border-box;padding:0 0 0 8px;margin:0;position:relative}
 .glBar .glSaved{grid-area:1/3;padding-top:5px}
 .glBar #videoLaunch{grid-area:2/3;color:#ac3f26;padding-bottom:5px}
