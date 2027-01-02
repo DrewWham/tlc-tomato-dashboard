@@ -13,7 +13,7 @@ window.Grow = (() => {
   const catalog = new Map();
   const slug = name => window.varietyIndex.paths[guideKey(name)];
   // Keep paths.csv stable on renames. Map retired paths here only for confirmed aliases.
-  const aliases = new Map([["dr-wyche", "dr-wyches-yellow-59b8a52791"], ["dr-wyches-yellow", "dr-wyches-yellow-59b8a52791"], ["brandywine-sudduths-strain", "brandywine-sudduth"], ["malachite-elf", "vd-21"], ["dippers-delight", "rebel-starfighter-dippers-delight"], ["dwarf-dippers-delight", "rebel-starfighter-dippers-delight"], ["heidis-wicked-good", "heides-wicked-good"]]);
+  const aliases = new Map([["dr-wyche", "dr-wyches-yellow-59b8a52791"], ["dr-wyches-yellow", "dr-wyches-yellow-59b8a52791"], ["beautiful-ones", "the-beautiful-ones"], ["brandywine-sudduths-strain", "brandywine-sudduth"], ["malachite-elf", "vd-21"], ["dippers-delight", "rebel-starfighter-dippers-delight"], ["dwarf-dippers-delight", "rebel-starfighter-dippers-delight"], ["heidis-wicked-good", "heides-wicked-good"]]);
   let items = new Map(), temporary = false, notify = () => {}, refresh = () => {};
   function read() {
     if (temporary) return;
