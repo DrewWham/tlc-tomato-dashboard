@@ -13,7 +13,7 @@ window.Grow = (() => {
   const catalog = new Map();
   const slug = name => window.varietyIndex.paths[guideKey(name)];
   // Keep paths.csv stable on renames. Map retired paths here only for confirmed aliases.
-  const aliases = new Map([["dr-wyche", "dr-wyches-yellow-59b8a52791"], ["dr-wyches-yellow", "dr-wyches-yellow-59b8a52791"], ["malachite-elf", "vd-21"], ["dippers-delight", "rebel-starfighter-dippers-delight"], ["dwarf-dippers-delight", "rebel-starfighter-dippers-delight"], ["heidis-wicked-good", "heides-wicked-good"]]);
+  const aliases = new Map([["dr-wyche", "dr-wyches-yellow-59b8a52791"], ["dr-wyches-yellow", "dr-wyches-yellow-59b8a52791"], ["brandywine-sudduths-strain", "brandywine-sudduth"], ["malachite-elf", "vd-21"], ["dippers-delight", "rebel-starfighter-dippers-delight"], ["dwarf-dippers-delight", "rebel-starfighter-dippers-delight"], ["heidis-wicked-good", "heides-wicked-good"]]);
   let items = new Map(), temporary = false, notify = () => {}, refresh = () => {};
   function read() {
     if (temporary) return;
@@ -77,7 +77,7 @@ window.Grow = (() => {
   close.setAttribute('aria-label','Close menu');
   drawer.append(close,make('strong','The Tomato Index'));
   for (const [dest,title] of [['grow','My 2027 Grow List'],['','Home'],['tabs','Community favorites'],
-      ['seeds','Seed requests'],['activity','Weekly activity'],['videos','Find Tomato Videos'],
+      ['seeds','Seed requests'],['activity','Weekly activity'],['videos','Search Tomato Varieties'],
       ['methods','Methods'],['sources','Sources']]) {
     const a = make('a',title);
     a.href = home+'#'+dest;
